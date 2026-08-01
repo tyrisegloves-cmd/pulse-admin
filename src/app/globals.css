@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* ---------- shadcn/ui CSS Variables ---------- */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 84.2% 60.2%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 84.2% 60.2%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 0 84.2% 60.2%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 0 84.2% 60.2%;
+  }
+
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 84.2% 60.2%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 84.2% 60.2%;
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 0 84.2% 60.2%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 0 84.2% 60.2%;
+  }
+}
+
+/* ---------- Custom Application Theme Variables ---------- */
+:root {
+  --color-sidebar-bg: #f9fafb;
+  --color-sidebar-hover: #f3f4f6;
+  --color-sidebar-active-bg: #dc2626;
+  --color-sidebar-active-text: #ffffff;
+  --color-topnav-bg: rgba(249, 250, 251, 0.8);
+  --color-main-bg: #f9fafb;
+  --color-card-bg: #ffffff;
+  --color-card-border: rgba(229, 231, 235, 0.8);
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
+}
+
+.dark {
+  --color-sidebar-bg: #111827;
+  --color-sidebar-hover: #1f2937;
+  --color-sidebar-active-bg: #dc2626;
+  --color-sidebar-active-text: #ffffff;
+  --color-topnav-bg: rgba(17, 24, 39, 0.8);
+  --color-main-bg: #030712;
+  --color-card-bg: #111827;
+  --color-card-border: rgba(55, 65, 81, 0.8);
+  --color-text-primary: #f3f4f6;
+  --color-text-secondary: #9ca3af;
+  --color-text-muted: #6b7280;
+}
+
+/* ---------- Logo pulse (header mark) ---------- */
+@keyframes logo-trace-draw {
+  0%   { stroke-dashoffset: 44; opacity: 0.2; }
+  25%  { stroke-dashoffset: 0;  opacity: 1;   }
+  75%  { stroke-dashoffset: 0;  opacity: 1;   }
+  100% { stroke-dashoffset: -44; opacity: 0.2; }
+}
+
+@keyframes logo-badge-beat {
+  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);   }
+  25%      { transform: scale(1.05); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18); }
+  40%      { transform: scale(1);    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);   }
+}
+
+.logo-pulse {
+  animation: logo-badge-beat 2.2s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform, box-shadow;
+}
+
+.logo-pulse-trace {
+  stroke-dasharray: 44;
+  stroke-dashoffset: 44;
+  animation: logo-trace-draw 2.2s ease-in-out infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+/* ---------- Skeleton shimmer ---------- */
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.shimmer {
+  background-color: var(--color-card-bg);
+  background-image: linear-gradient(
+    90deg,
+    var(--color-card-bg) 0px,
+    var(--color-card-border) 120px,
+    var(--color-card-bg) 240px
+  );
+  background-size: 480px 100%;
+  background-repeat: no-repeat;
+  animation: shimmer 1.4s linear infinite;
+}
+
+/* ---------- Animations ---------- */
+@keyframes pp-spin {
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: pp-spin 0.6s linear infinite;
+}
+
+/* ---------- Scrollbar styling ---------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-secondary);
+}
