@@ -263,7 +263,7 @@ export const MOCK_QUICK_ACTIONS: QuickAction[] = [
     label: "View Reports",
     description: "Analytics overview",
     icon: BarChart3,
-    href: "/analytics",
+    href: "/reports",
     color: "bg-purple-600",
   },
   {

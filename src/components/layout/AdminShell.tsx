@@ -50,9 +50,9 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background text-foreground">
+    <div className="flex h-screen overflow-hidden bg-background text-foreground bg-aurora">
       {/* ── Sidebar ── */}
-      <div className="relative">
+      <div className="relative z-20">
         <Sidebar
           collapsed={sidebarCollapsed}
           onToggle={() => setSidebarCollapsed(!sidebarCollapsed)}
@@ -63,7 +63,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* ── Main content area ── */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden relative z-10">
         {/* Top navigation */}
         <TopNav
           onMobileMenuOpen={() => setMobileMenuOpen(true)}
@@ -90,7 +90,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
 
             {/* Page content (child routes render here) */}
-            <div>{children}</div>
+            <div className="relative z-10">{children}</div>
           </div>
 
           {/* Footer */}

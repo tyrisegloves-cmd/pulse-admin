@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Menu,
   Sun,
@@ -8,7 +10,6 @@ import {
   Bell,
   Search,
   X,
-  Check,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils/cn";
@@ -32,10 +33,10 @@ interface Notification {
 }
 
 /**
- * Placeholder notifications for the notifications area.
- * These will be replaced with real data from Supabase.
+ * Initial notifications. Held in component state so "Mark all read" can clear
+ * the unread count locally. (Will be replaced with real data from Supabase.)
  */
-const NOTIFICATIONS: Notification[] = [
+const INITIAL_NOTIFICATIONS: Notification[] = [
   {
     id: "n1",
     title: "New order received",
@@ -70,13 +71,21 @@ const NOTIFICATIONS: Notification[] = [
   },
 ];
 
+/** Route each notification type to a relevant admin page. */
+const NOTIFICATION_HREF: Record<Notification["type"], string> = {
+  order: "/orders",
+  prescription: "/prescriptions",
+  stock: "/medicines",
+  system: "/reports",
+};
+
 /**
  * Top navigation bar.
  *
  * - Mobile hamburger menu trigger
- * - Global search bar
+ * - Global search bar (submits to /search?q=…)
  * - Theme toggle (dark/light)
- * - Notification bell with dropdown
+ * - Notification bell with dropdown (mark-all-read, per-row links, view-all)
  * - User profile menu
  */
 export function TopNav({
@@ -85,12 +94,15 @@ export function TopNav({
   onToggleTheme,
   className,
 }: TopNavProps) {
+  const router = useRouter();
   const { profile } = useAuth();
+  const [notifications, setNotifications] = useState(INITIAL_NOTIFICATIONS);
   const [notifOpen, setNotifOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const notifRef = useRef<HTMLDivElement>(null);
 
-  const unreadCount = NOTIFICATIONS.filter((n) => !n.read).length;
+  const unreadCount = notifications.filter((n) => !n.read).length;
 
   // Close notification dropdown on outside click
   useEffect(() => {
@@ -112,11 +124,25 @@ export function TopNav({
     return () => document.removeEventListener("keydown", handleEsc);
   }, []);
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    if (!q) return;
+    setSearchOpen(false);
+    router.push(`/search?q=${encodeURIComponent(q)}`);
+  };
+
+  const markAllRead = () =>
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
+
   return (
     <header
       className={cn(
         "sticky top-0 z-30 flex items-center justify-between h-16 px-4 lg:px-6 border-b border-border backdrop-blur-xl",
         "bg-[var(--color-topnav-bg)]",
+        // Gradient hairline along the bottom edge
+        "after:absolute after:inset-x-0 after:bottom-0 after:h-px",
+        "after:bg-gradient-to-r after:from-transparent after:via-primary/40 after:to-transparent",
         className
       )}
     >
@@ -132,17 +158,22 @@ export function TopNav({
         </button>
 
         {/* Search bar — desktop */}
-        <div className="relative hidden md:flex items-center max-w-md w-full">
+        <form
+          onSubmit={handleSearch}
+          className="relative hidden md:flex items-center max-w-md w-full group"
+        >
           <Search
             size={16}
-            className="absolute left-3 text-muted-foreground pointer-events-none"
+            className="absolute left-3 text-muted-foreground pointer-events-none group-focus-within:text-primary transition-colors"
           />
           <input
             type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search medicines, orders, customers..."
-            className="w-full h-9 bg-muted/60 border border-border rounded-lg pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all"
+            className="w-full h-9 bg-muted/60 border border-border rounded-lg pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/40 focus:bg-card transition-all"
           />
-        </div>
+        </form>
 
         {/* Search icon — mobile (opens overlay) */}
         <button
@@ -190,7 +221,7 @@ export function TopNav({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="absolute right-0 top-full mt-2 w-80 bg-popover border border-border rounded-xl shadow-2xl shadow-black/10 overflow-hidden z-50"
+                className="absolute right-0 top-full mt-2 w-80 bg-popover border border-border rounded-xl shadow-[var(--shadow-card-hover)] overflow-hidden z-50"
               >
                 <div className="flex items-center justify-between p-4 border-b border-border">
                   <div>
@@ -201,16 +232,22 @@ export function TopNav({
                       {unreadCount} unread
                     </p>
                   </div>
-                  <button className="text-[11px] font-semibold text-primary hover:underline">
+                  <button
+                    onClick={markAllRead}
+                    className="text-[11px] font-semibold text-primary hover:underline disabled:opacity-50 disabled:no-underline"
+                    disabled={unreadCount === 0}
+                  >
                     Mark all read
                   </button>
                 </div>
                 <div className="max-h-80 overflow-y-auto divide-y divide-border">
-                  {NOTIFICATIONS.map((n) => (
-                    <div
+                  {notifications.map((n) => (
+                    <Link
                       key={n.id}
+                      href={NOTIFICATION_HREF[n.type]}
+                      onClick={() => setNotifOpen(false)}
                       className={cn(
-                        "p-4 hover:bg-accent/50 transition-colors cursor-pointer flex gap-3",
+                        "block p-4 hover:bg-accent/50 transition-colors flex gap-3",
                         !n.read && "bg-primary/5"
                       )}
                     >
@@ -218,7 +255,7 @@ export function TopNav({
                         {n.read ? (
                           <div className="w-2 h-2 rounded-full bg-muted-foreground/40" />
                         ) : (
-                          <div className="w-2 h-2 rounded-full bg-primary" />
+                          <div className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_1px_rgba(220,38,38,0.6)]" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -232,13 +269,17 @@ export function TopNav({
                           {n.time}
                         </p>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
                 <div className="p-3 border-t border-border">
-                  <button className="w-full text-center text-xs font-semibold text-primary hover:underline py-1">
+                  <Link
+                    href="/notifications"
+                    onClick={() => setNotifOpen(false)}
+                    className="block w-full text-center text-xs font-semibold text-primary hover:underline py-1"
+                  >
                     View all notifications
-                  </button>
+                  </Link>
                 </div>
               </motion.div>
             )}
@@ -276,7 +317,7 @@ export function TopNav({
               className="bg-popover border-b border-border p-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="flex items-center gap-2">
+              <form onSubmit={handleSearch} className="flex items-center gap-2">
                 <div className="relative flex-1">
                   <Search
                     size={16}
@@ -285,18 +326,21 @@ export function TopNav({
                   <input
                     autoFocus
                     type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search..."
-                    className="w-full h-10 bg-muted/60 border border-border rounded-lg pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                    className="w-full h-10 bg-muted/60 border border-border rounded-lg pl-9 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
                   />
                 </div>
                 <button
+                  type="button"
                   onClick={() => setSearchOpen(false)}
                   className="p-2 rounded-lg text-muted-foreground hover:bg-accent"
                   aria-label="Close search"
                 >
                   <X size={20} />
                 </button>
-              </div>
+              </form>
             </motion.div>
           </motion.div>
         )}

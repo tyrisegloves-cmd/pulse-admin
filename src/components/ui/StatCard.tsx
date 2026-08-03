@@ -21,7 +21,9 @@ export function StatCard({ data, className }: StatCardProps) {
   return (
     <div
       className={cn(
-        "bg-card border border-border rounded-2xl p-5 relative overflow-hidden hover:border-primary/40 transition-colors group",
+        "bg-card card-grad-border card-sheen border border-border rounded-2xl p-5 relative overflow-hidden",
+        "shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1",
+        "transition-all duration-300 group",
         className
       )}
     >

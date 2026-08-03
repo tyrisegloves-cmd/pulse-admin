@@ -29,6 +29,8 @@ const PROTECTED_PREFIXES = [
   "/administrators",
   "/settings",
   "/profile",
+  "/search",
+  "/notifications",
 ];
 
 /** Auth-only routes (login, unauthorized). Logged-in admins skip these. */

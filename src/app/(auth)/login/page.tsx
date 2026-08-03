@@ -91,10 +91,34 @@ export default function LoginPage() {
     }
   }, [isLoading, isAuthenticated, isAdmin, router]);
 
+  // Restore saved email from localStorage on mount (if "remember me" was used)
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("pp_remember_email");
+      if (saved) {
+        setEmail(saved);
+        setRememberMe(true);
+      }
+    } catch {
+      // localStorage may be unavailable (SSR, private browsing)
+    }
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setIsSubmitting(true);
+
+    // Persist or clear remembered email
+    try {
+      if (rememberMe) {
+        localStorage.setItem("pp_remember_email", email);
+      } else {
+        localStorage.removeItem("pp_remember_email");
+      }
+    } catch {
+      // localStorage may be unavailable
+    }
 
     try {
       const { error } = await signIn(email, password);

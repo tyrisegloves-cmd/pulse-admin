@@ -58,7 +58,7 @@ export default function DashboardPage() {
       {/* ─── Two-Column Layout: Orders + Low Stock ─── */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Recent Orders — takes 2 columns */}
-        <div className="xl:col-span-2 bg-card border border-border rounded-2xl overflow-hidden">
+        <div className="xl:col-span-2 bg-card card-sheen border border-border rounded-2xl overflow-hidden shadow-[var(--shadow-card)]">
           <div className="flex items-center justify-between p-5 border-b border-border">
             <div>
               <h2 className="text-base font-bold text-foreground">
@@ -80,7 +80,7 @@ export default function DashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-border text-[11px] text-muted-foreground font-semibold uppercase tracking-wider">
+                <tr className="border-b border-border text-[11px] text-muted-foreground font-semibold uppercase tracking-wider bg-muted/30">
                   <th className="px-5 py-3">Order</th>
                   <th className="px-5 py-3">Customer</th>
                   <th className="px-5 py-3">Items</th>
@@ -92,19 +92,27 @@ export default function DashboardPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {MOCK_RECENT_ORDERS.map((order) => (
-                  <tr key={order.id} className="hover:bg-accent/40 transition-colors">
+                  <tr key={order.id} className="group">
                     <td className="px-5 py-3.5">
-                      <span className="font-bold text-muted-foreground text-xs">
+                      <Link
+                        href={`/orders/${order.id}`}
+                        className="font-bold text-muted-foreground text-xs group-hover:text-primary transition-colors"
+                      >
                         #{order.id.slice(0, 8)}
-                      </span>
+                      </Link>
                     </td>
                     <td className="px-5 py-3.5">
-                      <span className="font-semibold text-foreground text-xs block">
-                        {order.customerName}
-                      </span>
-                      <span className="text-[11px] text-muted-foreground">
-                        {order.customerPhone}
-                      </span>
+                      <Link
+                        href={`/orders/${order.id}`}
+                        className="block"
+                      >
+                        <span className="font-semibold text-foreground text-xs block">
+                          {order.customerName}
+                        </span>
+                        <span className="text-[11px] text-muted-foreground">
+                          {order.customerPhone}
+                        </span>
+                      </Link>
                     </td>
                     <td className="px-5 py-3.5 text-xs text-muted-foreground">
                       {order.items}
@@ -136,7 +144,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Low Stock Alerts — takes 1 column */}
-        <div className="bg-card border border-border rounded-2xl overflow-hidden">
+        <div className="bg-card card-sheen border border-border rounded-2xl overflow-hidden shadow-[var(--shadow-card)]">
           <div className="flex items-center justify-between p-5 border-b border-border">
             <div>
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
@@ -208,7 +216,7 @@ export default function DashboardPage() {
       </div>
 
       {/* ─── Revenue Overview ─── */}
-      <div className="bg-card border border-border rounded-2xl p-5">
+      <div className="bg-card card-sheen border border-border rounded-2xl p-5 shadow-[var(--shadow-card)]">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-base font-bold text-foreground">
@@ -248,11 +256,11 @@ export default function DashboardPage() {
               className="flex flex-col items-center gap-1.5"
             >
               <div
-                className="w-full relative rounded-t-md overflow-hidden bg-muted"
+                className="w-full relative rounded-t-md overflow-hidden bg-muted group/bar"
                 style={{ height: `${bar.value * 1.2}px` }}
               >
                 <div
-                  className="absolute inset-0 bg-gradient-to-t from-primary/80 to-primary/40 rounded-t-md"
+                  className="absolute inset-0 bg-brand-grad rounded-t-md transition-opacity duration-300 group-hover/bar:opacity-100 opacity-90"
                   style={{ height: `${bar.value}%` }}
                 />
               </div>
@@ -265,7 +273,7 @@ export default function DashboardPage() {
       </div>
 
       {/* ─── Recent Customer Registrations ─── */}
-      <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="bg-card card-sheen border border-border rounded-2xl overflow-hidden shadow-[var(--shadow-card)]">
         <div className="flex items-center justify-between p-5 border-b border-border">
           <div>
             <h2 className="text-base font-bold text-foreground">
@@ -287,7 +295,7 @@ export default function DashboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-border text-[11px] text-muted-foreground font-semibold uppercase tracking-wider">
+              <tr className="border-b border-border text-[11px] text-muted-foreground font-semibold uppercase tracking-wider bg-muted/30">
                 <th className="px-5 py-3">Customer</th>
                 <th className="px-5 py-3">Contact</th>
                 <th className="px-5 py-3">Registered</th>
@@ -296,24 +304,24 @@ export default function DashboardPage() {
             </thead>
             <tbody className="divide-y divide-border">
               {MOCK_RECENT_CUSTOMERS.map((customer) => (
-                <tr
-                  key={customer.id}
-                  className="hover:bg-accent/40 transition-colors"
-                >
+                <tr key={customer.id} className="group hover:bg-accent/40 transition-colors">
                   <td className="px-5 py-3.5">
-                    <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-full bg-gradient-to-br from-muted to-accent flex items-center justify-center text-xs font-bold text-muted-foreground flex-shrink-0">
+                    <Link
+                      href={`/customers/${customer.id}`}
+                      className="flex items-center gap-3"
+                    >
+                      <div className="w-8 h-8 rounded-full bg-brand-grad flex items-center justify-center text-xs font-bold text-white flex-shrink-0 shadow-sm shadow-primary/30">
                         {customer.name.charAt(0)}
                       </div>
                       <div>
-                        <span className="font-semibold text-foreground text-xs block">
+                        <span className="font-semibold text-foreground text-xs block group-hover:text-primary transition-colors">
                           {customer.name}
                         </span>
                         <span className="text-[11px] text-muted-foreground">
                           {customer.email}
                         </span>
                       </div>
-                    </div>
+                    </Link>
                   </td>
                   <td className="px-5 py-3.5 text-xs text-muted-foreground">
                     {customer.phone}

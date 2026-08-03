@@ -21,7 +21,9 @@ export function QuickActionButton({ action, className }: QuickActionButtonProps)
     <Link
       href={action.href}
       className={cn(
-        "group flex flex-col items-center gap-3 p-4 rounded-xl border border-border bg-card hover:border-primary/40 hover:bg-accent/40 transition-all text-center",
+        "group card-grad-border flex flex-col items-center gap-3 p-4 rounded-xl border border-border bg-card",
+        "shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1",
+        "hover:border-primary/40 transition-all duration-300 text-center",
         className
       )}
     >

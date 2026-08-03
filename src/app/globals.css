@@ -1,96 +1,215 @@
 @import "tailwindcss";
 
-/* ---------- shadcn/ui CSS Variables ---------- */
+/* ============================================================
+   PULSE PHARMA ADMIN — Crimson Premium Dark design system
+   shadcn-style HSL CSS variables (channel triplets, no hsl()).
+   `.dark` is the default theme. Light mode is fully tuned.
+   ============================================================ */
+
 @layer base {
   :root {
+    /* Surfaces — light */
     --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --foreground: 240 10% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 240 10% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 84.2% 60.2%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 84.2% 60.2%;
+    --popover-foreground: 240 10% 8%;
+
+    /* Brand — crimson red, identical across themes */
+    --primary: 0 84% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Neutrals */
+    --secondary: 240 5% 96%;
+    --secondary-foreground: 240 6% 12%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 40%;
+    --accent: 240 5% 96%;
+    --accent-foreground: 240 6% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 90%;
+    --input: 240 6% 90%;
+    --ring: 0 84% 60%;
     --radius: 0.75rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 0 84.2% 60.2%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 0 84.2% 60.2%;
+
+    /* Sidebar */
+    --sidebar-background: 240 20% 99%;
+    --sidebar-foreground: 240 5% 26%;
+    --sidebar-primary: 0 84% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5% 95%;
+    --sidebar-accent-foreground: 240 6% 12%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 0 84% 60%;
   }
 
   .dark {
-    --background: 0 0% 3.9%;
+    /* Surfaces — deep charcoal with elevation hierarchy */
+    --background: 240 10% 4%;        /* #0a0a0c — canvas */
     --foreground: 0 0% 98%;
-    --card: 0 0% 7%;
+    --card: 240 8% 7%;               /* #111114 — level 1 */
     --card-foreground: 0 0% 98%;
-    --popover: 0 0% 7%;
+    --popover: 240 10% 6%;           /* #0e0e12 */
     --popover-foreground: 0 0% 98%;
-    --primary: 0 84.2% 60.2%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 14.9%;
+
+    /* Brand — crimson red */
+    --primary: 0 84% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Neutrals */
+    --secondary: 240 6% 12%;
     --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 62%;
+    --accent: 240 6% 14%;
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
+
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 84.2% 60.2%;
-    --sidebar-background: 0 0% 7%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 0 84.2% 60.2%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 0 84.2% 60.2%;
+
+    --border: 240 6% 15%;
+    --input: 240 6% 16%;
+    --ring: 0 84% 62%;
+
+    /* Sidebar */
+    --sidebar-background: 240 10% 5%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 0 84% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 6% 13%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 6% 14%;
+    --sidebar-ring: 0 84% 62%;
   }
 }
 
-/* ---------- Custom Application Theme Variables ---------- */
+/* ============================================================
+   Custom application tokens & utilities
+   ============================================================ */
 :root {
-  --color-sidebar-bg: #f9fafb;
+  /* Brand gradient + glow (used by buttons, active nav, accents) */
+  --brand-grad: linear-gradient(135deg, #f43f5e 0%, #ef4444 45%, #dc2626 100%);
+  --brand-grad-soft: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(220,38,38,0.16));
+
+  /* Layout surface colors */
+  --color-sidebar-bg: #ffffff;
   --color-sidebar-hover: #f3f4f6;
   --color-sidebar-active-bg: #dc2626;
   --color-sidebar-active-text: #ffffff;
-  --color-topnav-bg: rgba(249, 250, 251, 0.8);
-  --color-main-bg: #f9fafb;
+  --color-topnav-bg: rgba(255, 255, 255, 0.8);
+  --color-main-bg: #f7f7f9;
   --color-card-bg: #ffffff;
-  --color-card-border: rgba(229, 231, 235, 0.8);
-  --color-text-primary: #111827;
-  --color-text-secondary: #6b7280;
-  --color-text-muted: #9ca3af;
+  --color-card-border: rgba(0, 0, 0, 0.08);
+  --color-text-primary: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #a1a1aa;
+
+  /* Elevation shadows */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px -4px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(220, 38, 38, 0.18);
+  --shadow-glow: 0 8px 30px -6px rgba(220, 38, 38, 0.45);
+
+  /* Aurora background glow (subtle, fixed) */
+  --aurora-1: rgba(220, 38, 38, 0.10);
+  --aurora-2: rgba(244, 63, 94, 0.06);
 }
 
 .dark {
-  --color-sidebar-bg: #111827;
-  --color-sidebar-hover: #1f2937;
+  --color-sidebar-bg: #0c0c10;
+  --color-sidebar-hover: #18181f;
   --color-sidebar-active-bg: #dc2626;
   --color-sidebar-active-text: #ffffff;
-  --color-topnav-bg: rgba(17, 24, 39, 0.8);
-  --color-main-bg: #030712;
-  --color-card-bg: #111827;
-  --color-card-border: rgba(55, 65, 81, 0.8);
-  --color-text-primary: #f3f4f6;
-  --color-text-secondary: #9ca3af;
-  --color-text-muted: #6b7280;
+  --color-topnav-bg: rgba(10, 10, 12, 0.7);
+  --color-main-bg: #0a0a0c;
+  --color-card-bg: #111114;
+  --color-card-border: rgba(255, 255, 255, 0.07);
+  --color-text-primary: #f4f4f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 20px -4px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 40px -10px rgba(220, 38, 38, 0.28);
+  --shadow-glow: 0 8px 36px -6px rgba(239, 68, 68, 0.55);
+
+  --aurora-1: rgba(220, 38, 38, 0.14);
+  --aurora-2: rgba(244, 63, 94, 0.09);
+}
+
+/* ---------- Utility classes ---------- */
+
+/* Frosted glass surface (sidebar, topnav, dropdowns) */
+.glass {
+  background: color-mix(in srgb, var(--color-card-bg) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+/* Gradient ring (cards on hover) */
+.card-grad-border {
+  position: relative;
+}
+.card-grad-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--brand-grad);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.card-grad-border:hover::before {
+  opacity: 1;
+}
+
+/* Crimson gradient text */
+.text-grad-crimson {
+  background: var(--brand-grad);
+  -webkit-background-clip: text;
+          background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Brand gradient background helper */
+.bg-brand-grad {
+  background-image: var(--brand-grad);
+}
+
+/* Fixed aurora glow behind the main content area */
+.bg-aurora::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 12% -5%, var(--aurora-1) 0%, transparent 60%),
+    radial-gradient(45% 40% at 95% 0%, var(--aurora-2) 0%, transparent 55%);
+}
+
+/* Top sheen on elevated cards */
+.card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.card-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+  pointer-events: none;
 }
 
 /* ---------- Logo pulse (header mark) ---------- */
@@ -150,8 +269,8 @@
 
 /* ---------- Scrollbar styling ---------- */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -160,7 +279,7 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-text-muted);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {

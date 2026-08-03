@@ -1,29 +1,117 @@
 import React from "react";
-import { Construction } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import { Construction, ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { cn } from "@/lib/utils/cn";
 
 interface PagePlaceholderProps {
   title: string;
   description: string;
+  /** Lucide icon shown in the glowing hero tile. */
+  icon?: LucideIcon;
+  /** A CTA link rendered as a gradient button. Optional. */
+  action?: {
+    label: string;
+    href: string;
+  };
+  /** Accent gradient classes for the hero icon tile. */
+  accent?: string;
+  className?: string;
 }
 
 /**
  * Placeholder page for sections not yet built.
- * Used for sections pending implementation in subsequent phases.
+ *
+ * Rendered as a polished, on-brand "coming soon" hero with a glowing icon
+ * tile, gradient accents, and an optional call-to-action. Used for every
+ * not-yet-implemented admin section so the portal never shows a bare stub.
  */
-export function PagePlaceholder({ title, description }: PagePlaceholderProps) {
+export function PagePlaceholder({
+  title,
+  description,
+  icon: Icon,
+  action,
+  accent,
+  className,
+}: PagePlaceholderProps) {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-6 py-12">
-      <div className="w-16 h-16 rounded-2xl bg-card border border-border flex items-center justify-center mb-6">
-        <Construction size={28} className="text-amber-500" />
+    <div
+      className={cn(
+        "relative flex flex-col items-center justify-center min-h-[62vh] text-center px-6 py-16 rounded-2xl",
+        "border border-border bg-card card-sheen overflow-hidden shadow-[var(--shadow-card)]",
+        className
+      )}
+    >
+      {/* Decorative crimson glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[420px] h-[420px] rounded-full blur-[110px] opacity-60"
+        style={{
+          background:
+            "radial-gradient(circle, rgba(220,38,38,0.18) 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Hero icon tile */}
+      <div className="relative z-10 mb-7">
+        <div
+          aria-hidden
+          className="absolute -inset-3 rounded-3xl blur-xl"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(244,63,94,0.35), rgba(220,38,38,0.15))",
+          }}
+        />
+        <div
+          className={cn(
+            "relative w-20 h-20 rounded-3xl flex items-center justify-center border border-white/10",
+            "bg-brand-grad shadow-[var(--shadow-glow)]",
+            accent
+          )}
+        >
+          {Icon ? (
+            <Icon size={34} className="text-white" />
+          ) : (
+            <Construction size={34} className="text-white" />
+          )}
+        </div>
       </div>
-      <h2 className="text-xl font-extrabold text-foreground mb-2">{title}</h2>
-      <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
+
+      {/* Eyebrow */}
+      <div className="relative z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full mb-4 text-[11px] font-bold uppercase tracking-wider text-primary bg-primary/10 border border-primary/20">
+        <Sparkles size={12} />
+        <span>In Development</span>
+      </div>
+
+      <h2 className="relative z-10 text-2xl lg:text-3xl font-extrabold text-foreground mb-3 tracking-tight">
+        {title}
+      </h2>
+      <p className="relative z-10 text-sm lg:text-base text-muted-foreground max-w-lg leading-relaxed">
         {description}
       </p>
-      <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-amber-500 bg-amber-950/30 border border-amber-800/30 px-3 py-1.5 rounded-lg">
-        <Construction size={12} />
-        <span>Coming in the next phase</span>
+
+      {/* Capability chips */}
+      <div className="relative z-10 mt-8 flex flex-wrap items-center justify-center gap-2 max-w-md">
+        {["Coming Soon", "Under Construction", "Phase 2"].map((chip) => (
+          <span
+            key={chip}
+            className="text-[11px] font-semibold text-muted-foreground bg-muted/60 border border-border px-2.5 py-1 rounded-lg"
+          >
+            {chip}
+          </span>
+        ))}
       </div>
+
+      {/* Optional CTA */}
+      {action && (
+        <Link
+          href={action.href}
+          className="relative z-10 mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-brand-grad text-white text-sm font-semibold shadow-[var(--shadow-glow)] hover:-translate-y-0.5 transition-transform"
+        >
+          <span>{action.label}</span>
+          <ArrowRight size={16} />
+        </Link>
+      )}
     </div>
   );
 }
