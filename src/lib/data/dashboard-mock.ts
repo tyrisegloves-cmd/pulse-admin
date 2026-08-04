@@ -27,6 +27,10 @@ import type {
   LowStockItem,
   RecentCustomer,
   QuickAction,
+  SalesDataPoint,
+  InventoryCategory,
+  ExpiryAlertItem,
+  TopMedicine,
 } from "@/types/dashboard";
 
 /** ─── Stat Cards ─── */
@@ -278,5 +282,110 @@ export const MOCK_QUICK_ACTIONS: QuickAction[] = [
     href: "/customers",
     color: "bg-cyan-600",
     lightBg: "bg-cyan-50",
+  },
+];
+
+/** ─── Sales Analytics (monthly revenue + orders) ─── */
+export const MOCK_SALES_DATA: SalesDataPoint[] = [
+  { month: "Jan", revenue: 52000, orders: 780 },
+  { month: "Feb", revenue: 61000, orders: 890 },
+  { month: "Mar", revenue: 58000, orders: 845 },
+  { month: "Apr", revenue: 67000, orders: 960 },
+  { month: "May", revenue: 72000, orders: 1020 },
+  { month: "Jun", revenue: 69000, orders: 980 },
+  { month: "Jul", revenue: 84320, orders: 1247 },
+  { month: "Aug", revenue: 78000, orders: 1150 },
+  { month: "Sep", revenue: 81000, orders: 1190 },
+  { month: "Oct", revenue: 88000, orders: 1280 },
+  { month: "Nov", revenue: 92000, orders: 1340 },
+  { month: "Dec", revenue: 97000, orders: 1410 },
+];
+
+/** ─── Inventory Status by category ─── */
+export const MOCK_INVENTORY_STATUS: InventoryCategory[] = [
+  { name: "Antibiotics", total: 320, inStock: 285, percentage: 89 },
+  { name: "Pain Relief", total: 480, inStock: 412, percentage: 86 },
+  { name: "Chronic Care", total: 210, inStock: 145, percentage: 69 },
+  { name: "Vitamins & Supplements", total: 390, inStock: 305, percentage: 78 },
+  { name: "Cold & Flu", total: 165, inStock: 68, percentage: 41 },
+];
+
+/** ─── Expiry Alerts ─── */
+export const MOCK_EXPIRY_ALERTS: ExpiryAlertItem[] = [
+  {
+    id: "med_101",
+    name: "Amoxicillin 250mg",
+    batch: "AMX-2406",
+    expiryDate: "2026-08-28",
+    daysLeft: 24,
+    status: "critical",
+  },
+  {
+    id: "med_102",
+    name: "Ibuprofen 400mg",
+    batch: "IBU-2312",
+    expiryDate: "2026-09-15",
+    daysLeft: 42,
+    status: "warning",
+  },
+  {
+    id: "med_103",
+    name: "Cough Syrup 100ml",
+    batch: "CSY-2402",
+    expiryDate: "2026-10-05",
+    daysLeft: 62,
+    status: "warning",
+  },
+  {
+    id: "med_104",
+    name: "Vitamin C 1000mg",
+    batch: "VTC-2401",
+    expiryDate: "2026-11-20",
+    daysLeft: 108,
+    status: "soon",
+  },
+];
+
+/** ─── Top-Selling Medicines ─── */
+export const MOCK_TOP_MEDICINES: TopMedicine[] = [
+  {
+    id: "med_201",
+    name: "Paracetamol 500mg",
+    category: "Pain Relief",
+    sold: 1240,
+    revenue: 18600,
+    percentage: 100,
+  },
+  {
+    id: "med_202",
+    name: "Amoxicillin 500mg",
+    category: "Antibiotics",
+    sold: 980,
+    revenue: 24500,
+    percentage: 79,
+  },
+  {
+    id: "med_203",
+    name: "Omeprazole 20mg",
+    category: "Wellness",
+    sold: 845,
+    revenue: 16900,
+    percentage: 68,
+  },
+  {
+    id: "med_204",
+    name: "Metformin 850mg",
+    category: "Chronic Care",
+    sold: 720,
+    revenue: 14400,
+    percentage: 58,
+  },
+  {
+    id: "med_205",
+    name: "Cetirizine 10mg",
+    category: "Allergy",
+    sold: 610,
+    revenue: 9150,
+    percentage: 49,
   },
 ];

@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils/cn";
 import type { StatCardData } from "@/types/dashboard";
 import { TrendingUp, TrendingDown, Minus } from "lucide-react";
@@ -13,17 +14,19 @@ interface StatCardProps {
  *
  * Displays a metric with label, value, change indicator, and icon.
  * Used for KPIs like total orders, revenue, customers, etc.
- * Theme-aware via shadcn/ui CSS variables.
+ * Includes a red gradient top stripe and a subtle entrance animation.
  */
 export function StatCard({ data, className }: StatCardProps) {
   const Icon = data.icon;
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -2 }}
+      transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={cn(
-        "bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-5 relative overflow-hidden",
-        "shadow-sm hover:shadow-md hover:-translate-y-0.5",
-        "transition-all duration-300 group",
+        "bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-5 relative overflow-hidden",
+        "shadow-sm hover:shadow-md",
+        "transition-shadow duration-300",
         className
       )}
     >

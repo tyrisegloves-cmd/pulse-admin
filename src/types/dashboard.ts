@@ -58,3 +58,38 @@ export interface QuickAction {
   color: string;
   lightBg?: string;
 }
+
+/** Sales analytics data point for the revenue/orders chart */
+export interface SalesDataPoint {
+  month: string;
+  revenue: number;
+  orders: number;
+}
+
+/** Inventory health summary by category */
+export interface InventoryCategory {
+  name: string;
+  total: number;
+  inStock: number;
+  percentage: number;
+}
+
+/** Medicine nearing its expiry date */
+export interface ExpiryAlertItem {
+  id: string;
+  name: string;
+  batch: string;
+  expiryDate: string;
+  daysLeft: number;
+  status: "critical" | "warning" | "soon";
+}
+
+/** Top-selling medicine ranking */
+export interface TopMedicine {
+  id: string;
+  name: string;
+  category: string;
+  sold: number;
+  revenue: number;
+  percentage: number;
+}

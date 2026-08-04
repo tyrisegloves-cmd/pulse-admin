@@ -79,7 +79,7 @@ export function Sidebar({
               {/* Brand header */}
               <div
                 className={cn(
-                  "relative flex items-center border-b border-gray-200 dark:border-border p-4",
+                  "relative flex items-center border-b border-slate-800 p-4",
                   collapsed ? "justify-center" : "gap-3"
                 )}
               >
@@ -93,10 +93,10 @@ export function Sidebar({
               exit={{ opacity: 0, width: 0 }}
               className="overflow-hidden whitespace-nowrap"
             >
-              <h2 className="font-extrabold text-base text-foreground tracking-tight leading-none">
+              <h2 className="font-extrabold text-base text-white tracking-tight leading-none">
                 Pulse Pharma
               </h2>
-              <span className="text-[10px] uppercase font-bold text-primary tracking-wider">
+              <span className="text-[10px] uppercase font-bold text-red-400 tracking-wider">
                 Admin Console
               </span>
             </motion.div>
@@ -114,7 +114,7 @@ export function Sidebar({
           return (
             <React.Fragment key={item.href}>
               {item.divider === "before" && (
-                <div className="h-px bg-border my-2 mx-1" />
+                <div className="h-px bg-slate-800 my-2 mx-1" />
               )}
               <Link
                 href={item.href}
@@ -123,8 +123,8 @@ export function Sidebar({
                 className={cn(
                   "relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 group",
                   active
-                    ? "bg-red-600 dark:bg-red-600 text-white"
-                    : "text-gray-600 dark:text-muted-foreground hover:bg-gray-100 dark:hover:bg-accent hover:text-gray-900 dark:hover:text-accent-foreground"
+                    ? "bg-red-600 text-white"
+                    : "text-slate-400 hover:text-white hover:bg-slate-800"
                 )}
               >
                 {Icon && (
@@ -134,7 +134,7 @@ export function Sidebar({
                       "flex-shrink-0 transition-colors",
                       active
                         ? "text-white"
-                        : "text-gray-500 dark:text-muted-foreground group-hover:text-gray-900 dark:group-hover:text-accent-foreground"
+                        : "text-slate-400 group-hover:text-white"
                     )}
                   />
                 )}
@@ -152,7 +152,7 @@ export function Sidebar({
                 </AnimatePresence>
               </Link>
               {item.divider === "after" && (
-                <div className="h-px bg-border my-2 mx-1" />
+                <div className="h-px bg-slate-800 my-2 mx-1" />
               )}
             </React.Fragment>
           );
@@ -160,7 +160,7 @@ export function Sidebar({
       </nav>
 
       {/* User context footer */}
-      <div className="border-t border-border p-4 space-y-3">
+      <div className="border-t border-slate-800 p-4 space-y-3">
         {/* User info */}
         <AnimatePresence>
           {!collapsed && (
@@ -170,10 +170,10 @@ export function Sidebar({
               exit={{ opacity: 0 }}
               className="space-y-1"
             >
-              <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-semibold">
+              <p className="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
                 Logged In
               </p>
-              <p className="text-xs font-bold text-foreground truncate">
+              <p className="text-xs font-bold text-white truncate">
                 {profile?.full_name || "Admin User"}
               </p>
               {profile?.role && (
@@ -181,8 +181,8 @@ export function Sidebar({
                   className={cn(
                     "inline-block text-[9px] px-1.5 py-0.5 rounded font-bold uppercase border",
                     profile.role === "super_admin"
-                      ? "bg-purple-950/50 border-purple-800/30 text-purple-400 dark:bg-purple-950/50 dark:border-purple-800/30 dark:text-purple-400"
-                      : "bg-primary/10 border-primary/20 text-primary dark:bg-primary/10 dark:border-primary/20 dark:text-primary"
+                      ? "bg-purple-500/20 border-purple-400/30 text-purple-300"
+                      : "bg-red-500/20 border-red-400/30 text-red-300"
                   )}
                 >
                   {profile.role.replace("_", " ")}
@@ -197,7 +197,7 @@ export function Sidebar({
           onClick={handleSignOut}
           title={collapsed ? "Sign Out" : undefined}
           className={cn(
-            "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors",
+            "w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-400 hover:bg-slate-800 hover:text-white transition-colors",
             collapsed && "justify-center"
           )}
         >
@@ -224,7 +224,7 @@ export function Sidebar({
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col border-r border-gray-200 dark:border-border bg-white dark:bg-card transition-all duration-300 flex-shrink-0",
+          "hidden lg:flex flex-col border-r border-slate-800 transition-all duration-300 flex-shrink-0 bg-slate-900",
           collapsed ? "w-[72px]" : "w-64",
           className
         )}
@@ -234,7 +234,7 @@ export function Sidebar({
         {/* Collapse toggle — desktop only */}
         <button
           onClick={onToggle}
-          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 bg-muted border border-border rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-accent transition-colors z-10"
+          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 bg-slate-800 border border-slate-700 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition-colors z-10"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <ChevronLeft
@@ -266,7 +266,7 @@ export function Sidebar({
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-card border-r border-gray-200 dark:border-border z-50 lg:hidden"
+              className="fixed left-0 top-0 bottom-0 w-64 bg-slate-900 border-r border-slate-800 z-50 lg:hidden"
             >
               {navContent}
             </motion.aside>
