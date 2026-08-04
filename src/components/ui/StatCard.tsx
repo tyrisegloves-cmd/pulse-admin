@@ -21,19 +21,22 @@ export function StatCard({ data, className }: StatCardProps) {
   return (
     <div
       className={cn(
-        "bg-card card-grad-border card-sheen border border-border rounded-2xl p-5 relative overflow-hidden",
-        "shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1",
+        "bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-5 relative overflow-hidden",
+        "shadow-sm hover:shadow-md hover:-translate-y-0.5",
         "transition-all duration-300 group",
         className
       )}
     >
+      {/* Thin red gradient stripe at the top */}
+      <div className="absolute inset-x-0 top-0 h-1 bg-brand-grad rounded-t-xl" />
+
       <div className="flex items-start justify-between mb-4">
-        <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider leading-tight">
+        <span className="text-[11px] font-medium text-gray-500 dark:text-muted-foreground uppercase tracking-wider leading-tight">
           {data.label}
         </span>
         <div
           className={cn(
-            "w-9 h-9 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110",
+            "w-9 h-9 rounded-lg flex items-center justify-center transition-transform group-hover:scale-110",
             data.iconBg
           )}
         >
@@ -42,7 +45,7 @@ export function StatCard({ data, className }: StatCardProps) {
       </div>
 
       {/* Value */}
-      <p className="text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight">
+      <p className="text-2xl font-bold text-gray-900 dark:text-foreground tracking-tight">
         {data.value}
       </p>
 

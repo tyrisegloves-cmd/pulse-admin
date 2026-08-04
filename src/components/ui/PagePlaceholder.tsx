@@ -37,8 +37,8 @@ export function PagePlaceholder({
   return (
     <div
       className={cn(
-        "relative flex flex-col items-center justify-center min-h-[62vh] text-center px-6 py-16 rounded-2xl",
-        "border border-border bg-card card-sheen overflow-hidden shadow-[var(--shadow-card)]",
+        "relative flex flex-col items-center justify-center min-h-[62vh] text-center px-6 py-16 rounded-xl",
+        "border border-gray-200 dark:border-border bg-white dark:bg-card overflow-hidden shadow-sm",
         className
       )}
     >
@@ -65,7 +65,7 @@ export function PagePlaceholder({
         <div
           className={cn(
             "relative w-20 h-20 rounded-3xl flex items-center justify-center border border-white/10",
-            "bg-brand-grad shadow-[var(--shadow-glow)]",
+            "bg-brand-grad shadow-md",
             accent
           )}
         >
@@ -106,7 +106,7 @@ export function PagePlaceholder({
       {action && (
         <Link
           href={action.href}
-          className="relative z-10 mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-brand-grad text-white text-sm font-semibold shadow-[var(--shadow-glow)] hover:-translate-y-0.5 transition-transform"
+          className="relative z-10 mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all"
         >
           <span>{action.label}</span>
           <ArrowRight size={16} />

@@ -56,4 +56,5 @@ export interface QuickAction {
   icon: LucideIcon;
   href: string;
   color: string;
+  lightBg?: string;
 }

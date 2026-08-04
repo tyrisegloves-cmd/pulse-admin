@@ -8,12 +8,12 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        // Brand crimson gradient with glow — the primary CTA look.
+        // Clean solid red button — primary CTA.
         default:
-          "bg-brand-grad text-white shadow-[0_8px_24px_-6px_rgba(220,38,38,0.5)] hover:shadow-[0_10px_30px_-6px_rgba(220,38,38,0.65)] hover:-translate-y-0.5",
-        // Same gradient but with an intense glow ring for hero CTAs.
+          "bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md",
+        // Same solid red with a subtle ring for emphasis CTAs.
         glow:
-          "bg-brand-grad text-white shadow-[var(--shadow-glow)] hover:shadow-[0_12px_44px_-6px_rgba(239,68,68,0.7)] hover:-translate-y-0.5",
+          "bg-red-600 hover:bg-red-700 text-white shadow-sm hover:shadow-md ring-2 ring-red-200 dark:ring-red-900/50",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive/90 shadow-sm",
         outline:

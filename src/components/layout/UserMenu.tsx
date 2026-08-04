@@ -45,7 +45,7 @@ export function UserMenu() {
         className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-accent transition-colors cursor-pointer"
         aria-label="Open user menu"
       >
-        <div className="w-8 h-8 rounded-full bg-brand-grad flex items-center justify-center text-white text-xs font-bold shadow-[var(--shadow-glow)]">
+        <div className="w-8 h-8 rounded-full bg-brand-grad flex items-center justify-center text-white text-xs font-bold shadow-sm">
           {initials}
         </div>
       </button>

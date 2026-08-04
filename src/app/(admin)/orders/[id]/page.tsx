@@ -29,9 +29,9 @@ export default function OrderDetailPage({
       </Link>
 
       {/* Order hero */}
-      <div className="bg-card card-sheen border border-border rounded-2xl p-6 shadow-[var(--shadow-card)]">
+      <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-6 shadow-sm">
         <div className="flex items-start gap-5">
-          <div className="w-14 h-14 rounded-2xl bg-brand-grad flex items-center justify-center shadow-[var(--shadow-glow)] flex-shrink-0">
+          <div className="w-14 h-14 rounded-2xl bg-brand-grad flex items-center justify-center shadow-sm flex-shrink-0">
             <ClipboardList size={24} className="text-white" />
           </div>
           <div className="flex-1 min-w-0">

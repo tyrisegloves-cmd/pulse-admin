@@ -35,9 +35,9 @@ import { cn } from "@/lib/utils/cn";
 
 export default function DashboardPage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* ─── KPI Stat Cards ─── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {MOCK_STATS.map((stat) => (
           <StatCard key={stat.label} data={stat} />
         ))}
@@ -58,7 +58,7 @@ export default function DashboardPage() {
       {/* ─── Two-Column Layout: Orders + Low Stock ─── */}
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Recent Orders — takes 2 columns */}
-        <div className="xl:col-span-2 bg-card card-sheen border border-border rounded-2xl overflow-hidden shadow-[var(--shadow-card)]">
+        <div className="xl:col-span-2 bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between p-5 border-b border-border">
             <div>
               <h2 className="text-base font-bold text-foreground">
@@ -80,7 +80,7 @@ export default function DashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-border text-[11px] text-muted-foreground font-semibold uppercase tracking-wider bg-muted/30">
+                <tr className="border-b border-border text-[11px] text-gray-500 dark:text-muted-foreground font-semibold uppercase tracking-wider bg-gray-50 dark:bg-muted/30">
                   <th className="px-5 py-3">Order</th>
                   <th className="px-5 py-3">Customer</th>
                   <th className="px-5 py-3">Items</th>
@@ -92,7 +92,7 @@ export default function DashboardPage() {
               </thead>
               <tbody className="divide-y divide-border">
                 {MOCK_RECENT_ORDERS.map((order) => (
-                  <tr key={order.id} className="group">
+                  <tr key={order.id} className="group hover:bg-gray-50 dark:hover:bg-accent/40 transition-colors">
                     <td className="px-5 py-3.5">
                       <Link
                         href={`/orders/${order.id}`}
@@ -144,7 +144,7 @@ export default function DashboardPage() {
         </div>
 
         {/* Low Stock Alerts — takes 1 column */}
-        <div className="bg-card card-sheen border border-border rounded-2xl overflow-hidden shadow-[var(--shadow-card)]">
+        <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl overflow-hidden shadow-sm">
           <div className="flex items-center justify-between p-5 border-b border-border">
             <div>
               <h2 className="text-base font-bold text-foreground flex items-center gap-2">
@@ -216,7 +216,7 @@ export default function DashboardPage() {
       </div>
 
       {/* ─── Revenue Overview ─── */}
-      <div className="bg-card card-sheen border border-border rounded-2xl p-5 shadow-[var(--shadow-card)]">
+      <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-base font-bold text-foreground">
@@ -256,11 +256,11 @@ export default function DashboardPage() {
               className="flex flex-col items-center gap-1.5"
             >
               <div
-                className="w-full relative rounded-t-md overflow-hidden bg-muted group/bar"
+                  className="w-full relative rounded-t-md overflow-hidden bg-gray-100 dark:bg-muted group/bar"
                 style={{ height: `${bar.value * 1.2}px` }}
               >
                 <div
-                  className="absolute inset-0 bg-brand-grad rounded-t-md transition-opacity duration-300 group-hover/bar:opacity-100 opacity-90"
+                  className="absolute inset-0 bg-red-500 hover:bg-red-600 rounded-t-md transition-colors duration-300 group-hover/bar:bg-red-600"
                   style={{ height: `${bar.value}%` }}
                 />
               </div>
@@ -273,7 +273,7 @@ export default function DashboardPage() {
       </div>
 
       {/* ─── Recent Customer Registrations ─── */}
-      <div className="bg-card card-sheen border border-border rounded-2xl overflow-hidden shadow-[var(--shadow-card)]">
+      <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl overflow-hidden shadow-sm">
         <div className="flex items-center justify-between p-5 border-b border-border">
           <div>
             <h2 className="text-base font-bold text-foreground">
@@ -295,7 +295,7 @@ export default function DashboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-border text-[11px] text-muted-foreground font-semibold uppercase tracking-wider bg-muted/30">
+                <tr className="border-b border-border text-[11px] text-gray-500 dark:text-muted-foreground font-semibold uppercase tracking-wider bg-gray-50 dark:bg-muted/30">
                 <th className="px-5 py-3">Customer</th>
                 <th className="px-5 py-3">Contact</th>
                 <th className="px-5 py-3">Registered</th>

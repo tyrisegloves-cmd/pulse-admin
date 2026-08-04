@@ -18,8 +18,8 @@ export default function SearchPage() {
   return (
     <div className="space-y-6">
       {/* Search summary */}
-      <div className="bg-card card-sheen border border-border rounded-2xl p-8 shadow-[var(--shadow-card)] text-center">
-        <div className="relative z-10 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-grad shadow-[var(--shadow-glow)] mb-5">
+      <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-8 shadow-sm text-center">
+        <div className="relative z-10 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-brand-grad shadow-sm mb-5">
           <Search size={28} className="text-white" />
         </div>
 

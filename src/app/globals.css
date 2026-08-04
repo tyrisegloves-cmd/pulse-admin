@@ -1,176 +1,142 @@
 @import "tailwindcss";
 
 /* ============================================================
-   PULSE PHARMA ADMIN — Crimson Premium Dark design system
-   shadcn-style HSL CSS variables (channel triplets, no hsl()).
-   `.dark` is the default theme. Light mode is fully tuned.
+   PULSE PHARMA ADMIN — Clean Red/White Professional Design
+   Light-first with warm off-white backgrounds, red (#dc2626) accent.
+   Dark mode is available but secondary.
    ============================================================ */
 
 @layer base {
   :root {
-    /* Surfaces — light */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 8%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 8%;
+    /* Surfaces — warm light */
+    --background: 220 14% 98%;        /* #f9fafb */
+    --foreground: 220 10% 10%;       /* #18181b */
+    --card: 0 0% 100%;               /* #ffffff */
+    --card-foreground: 220 10% 10%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 8%;
+    --popover-foreground: 220 10% 10%;
 
-    /* Brand — crimson red, identical across themes */
+    /* Brand — crimson red */
     --primary: 0 84% 60%;
     --primary-foreground: 0 0% 100%;
 
     /* Neutrals */
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 12%;
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 40%;
-    --accent: 240 5% 96%;
-    --accent-foreground: 240 6% 12%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 10% 10%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 5% 46%;
+    --accent: 220 14% 96%;
+    --accent-foreground: 220 10% 10%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 240 6% 90%;
-    --input: 240 6% 90%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
     --ring: 0 84% 60%;
     --radius: 0.75rem;
 
     /* Sidebar */
-    --sidebar-background: 240 20% 99%;
-    --sidebar-foreground: 240 5% 26%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 10% 10%;
     --sidebar-primary: 0 84% 60%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 5% 95%;
-    --sidebar-accent-foreground: 240 6% 12%;
-    --sidebar-border: 240 6% 90%;
+    --sidebar-accent: 220 14% 96%;
+    --sidebar-accent-foreground: 220 10% 10%;
+    --sidebar-border: 220 13% 91%;
     --sidebar-ring: 0 84% 60%;
   }
 
   .dark {
-    /* Surfaces — deep charcoal with elevation hierarchy */
-    --background: 240 10% 4%;        /* #0a0a0c — canvas */
-    --foreground: 0 0% 98%;
-    --card: 240 8% 7%;               /* #111114 — level 1 */
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 6%;           /* #0e0e12 */
-    --popover-foreground: 0 0% 98%;
+    /* Surfaces — deep charcoal */
+    --background: 220 14% 5%;
+    --foreground: 0 0% 96%;
+    --card: 220 14% 8%;
+    --card-foreground: 0 0% 96%;
+    --popover: 220 14% 7%;
+    --popover-foreground: 0 0% 96%;
 
-    /* Brand — crimson red */
+    /* Brand */
     --primary: 0 84% 62%;
     --primary-foreground: 0 0% 100%;
 
     /* Neutrals */
-    --secondary: 240 6% 12%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 6% 12%;
-    --muted-foreground: 240 5% 62%;
-    --accent: 240 6% 14%;
-    --accent-foreground: 0 0% 98%;
+    --secondary: 220 8% 14%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 220 8% 14%;
+    --muted-foreground: 220 5% 62%;
+    --accent: 220 8% 16%;
+    --accent-foreground: 0 0% 96%;
 
     --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 0 0% 96%;
 
-    --border: 240 6% 15%;
-    --input: 240 6% 16%;
+    --border: 220 8% 18%;
+    --input: 220 8% 18%;
     --ring: 0 84% 62%;
 
     /* Sidebar */
-    --sidebar-background: 240 10% 5%;
+    --sidebar-background: 220 14% 6%;
     --sidebar-foreground: 0 0% 92%;
     --sidebar-primary: 0 84% 62%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 6% 13%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 240 6% 14%;
+    --sidebar-accent: 220 8% 13%;
+    --sidebar-accent-foreground: 0 0% 96%;
+    --sidebar-border: 220 8% 15%;
     --sidebar-ring: 0 84% 62%;
   }
 }
 
 /* ============================================================
-   Custom application tokens & utilities
+   Custom application tokens
    ============================================================ */
 :root {
-  /* Brand gradient + glow (used by buttons, active nav, accents) */
-  --brand-grad: linear-gradient(135deg, #f43f5e 0%, #ef4444 45%, #dc2626 100%);
-  --brand-grad-soft: linear-gradient(135deg, rgba(244,63,94,0.16), rgba(220,38,38,0.16));
+  /* Brand gradient — used for accent elements only */
+  --brand-grad: linear-gradient(135deg, #ef4444 0%, #dc2626 60%, #b91c1c 100%);
 
   /* Layout surface colors */
   --color-sidebar-bg: #ffffff;
   --color-sidebar-hover: #f3f4f6;
   --color-sidebar-active-bg: #dc2626;
   --color-sidebar-active-text: #ffffff;
-  --color-topnav-bg: rgba(255, 255, 255, 0.8);
-  --color-main-bg: #f7f7f9;
+  --color-topnav-bg: #ffffff;
+  --color-main-bg: #f9fafb;
   --color-card-bg: #ffffff;
-  --color-card-border: rgba(0, 0, 0, 0.08);
-  --color-text-primary: #18181b;
-  --color-text-secondary: #52525b;
-  --color-text-muted: #a1a1aa;
+  --color-card-border: rgba(0, 0, 0, 0.06);
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-muted: #9ca3af;
 
-  /* Elevation shadows */
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px -4px rgba(0, 0, 0, 0.06);
-  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.06), 0 12px 32px -8px rgba(220, 38, 38, 0.18);
-  --shadow-glow: 0 8px 30px -6px rgba(220, 38, 38, 0.45);
-
-  /* Aurora background glow (subtle, fixed) */
-  --aurora-1: rgba(220, 38, 38, 0.10);
-  --aurora-2: rgba(244, 63, 94, 0.06);
+  /* Clean elevation shadows — no red tint */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 .dark {
-  --color-sidebar-bg: #0c0c10;
-  --color-sidebar-hover: #18181f;
+  --color-sidebar-bg: #111113;
+  --color-sidebar-hover: #1a1a1f;
   --color-sidebar-active-bg: #dc2626;
   --color-sidebar-active-text: #ffffff;
-  --color-topnav-bg: rgba(10, 10, 12, 0.7);
-  --color-main-bg: #0a0a0c;
-  --color-card-bg: #111114;
-  --color-card-border: rgba(255, 255, 255, 0.07);
+  --color-topnav-bg: #111113;
+  --color-main-bg: #0d0d10;
+  --color-card-bg: #151518;
+  --color-card-border: rgba(255, 255, 255, 0.06);
   --color-text-primary: #f4f4f5;
   --color-text-secondary: #a1a1aa;
   --color-text-muted: #71717a;
 
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 20px -4px rgba(0, 0, 0, 0.4);
-  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.4), 0 16px 40px -10px rgba(220, 38, 38, 0.28);
-  --shadow-glow: 0 8px 36px -6px rgba(239, 68, 68, 0.55);
-
-  --aurora-1: rgba(220, 38, 38, 0.14);
-  --aurora-2: rgba(244, 63, 94, 0.09);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 /* ---------- Utility classes ---------- */
 
-/* Frosted glass surface (sidebar, topnav, dropdowns) */
-.glass {
-  background: color-mix(in srgb, var(--color-card-bg) 72%, transparent);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+/* Brand gradient background helper — use sparingly for accent elements */
+.bg-brand-grad {
+  background-image: var(--brand-grad);
 }
 
-/* Gradient ring (cards on hover) */
-.card-grad-border {
-  position: relative;
-}
-.card-grad-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: var(--brand-grad);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-.card-grad-border:hover::before {
-  opacity: 1;
-}
-
-/* Crimson gradient text */
+/* Crimson gradient text — use sparingly */
 .text-grad-crimson {
   background: var(--brand-grad);
   -webkit-background-clip: text;
@@ -179,40 +145,7 @@
   color: transparent;
 }
 
-/* Brand gradient background helper */
-.bg-brand-grad {
-  background-image: var(--brand-grad);
-}
-
-/* Fixed aurora glow behind the main content area */
-.bg-aurora::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  background:
-    radial-gradient(60% 50% at 12% -5%, var(--aurora-1) 0%, transparent 60%),
-    radial-gradient(45% 40% at 95% 0%, var(--aurora-2) 0%, transparent 55%);
-}
-
-/* Top sheen on elevated cards */
-.card-sheen {
-  position: relative;
-  overflow: hidden;
-}
-.card-sheen::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
-  pointer-events: none;
-}
-
-/* ---------- Logo pulse (header mark) ---------- */
+/* ---------- Logo pulse (header mark) — subtle ---------- */
 @keyframes logo-trace-draw {
   0%   { stroke-dashoffset: 44; opacity: 0.2; }
   25%  { stroke-dashoffset: 0;  opacity: 1;   }
@@ -220,22 +153,10 @@
   100% { stroke-dashoffset: -44; opacity: 0.2; }
 }
 
-@keyframes logo-badge-beat {
-  0%, 100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);   }
-  25%      { transform: scale(1.05); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.18); }
-  40%      { transform: scale(1);    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);   }
-}
-
-.logo-pulse {
-  animation: logo-badge-beat 2.2s ease-in-out infinite;
-  transform-origin: center;
-  will-change: transform, box-shadow;
-}
-
 .logo-pulse-trace {
   stroke-dasharray: 44;
   stroke-dashoffset: 44;
-  animation: logo-trace-draw 2.2s ease-in-out infinite;
+  animation: logo-trace-draw 3s ease-in-out infinite;
   will-change: stroke-dashoffset, opacity;
 }
 
@@ -269,8 +190,8 @@
 
 /* ---------- Scrollbar styling ---------- */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -278,10 +199,18 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-text-muted);
-  border-radius: 4px;
+  background: #d1d5db;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-text-secondary);
+  background: #9ca3af;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #52525b;
 }

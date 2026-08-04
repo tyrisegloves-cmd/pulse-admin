@@ -138,11 +138,7 @@ export function TopNav({
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 flex items-center justify-between h-16 px-4 lg:px-6 border-b border-border backdrop-blur-xl",
-        "bg-[var(--color-topnav-bg)]",
-        // Gradient hairline along the bottom edge
-        "after:absolute after:inset-x-0 after:bottom-0 after:h-px",
-        "after:bg-gradient-to-r after:from-transparent after:via-primary/40 after:to-transparent",
+        "sticky top-0 z-30 flex items-center justify-between h-16 px-4 lg:px-6 border-b border-gray-200 dark:border-border bg-white dark:bg-card",
         className
       )}
     >
@@ -221,7 +217,7 @@ export function TopNav({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                className="absolute right-0 top-full mt-2 w-80 bg-popover border border-border rounded-xl shadow-[var(--shadow-card-hover)] overflow-hidden z-50"
+                  className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-popover border border-gray-200 dark:border-border rounded-xl shadow-lg shadow-black/5 dark:shadow-black/20 overflow-hidden z-50"
               >
                 <div className="flex items-center justify-between p-4 border-b border-border">
                   <div>
@@ -255,7 +251,7 @@ export function TopNav({
                         {n.read ? (
                           <div className="w-2 h-2 rounded-full bg-muted-foreground/40" />
                         ) : (
-                          <div className="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_1px_rgba(220,38,38,0.6)]" />
+                          <div className="w-2 h-2 rounded-full bg-red-500" />
                         )}
                       </div>
                       <div className="flex-1 min-w-0">

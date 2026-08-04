@@ -134,7 +134,7 @@ export default function NotificationsPage() {
       </div>
 
       {/* Notification list */}
-      <div className="bg-card card-sheen border border-border rounded-2xl shadow-[var(--shadow-card)] overflow-hidden divide-y divide-border">
+      <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl shadow-sm overflow-hidden divide-y divide-border">
         {notifications.map((n) => {
           const Icon = TYPE_ICON[n.type];
 

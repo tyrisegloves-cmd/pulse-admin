@@ -1,7 +1,7 @@
 export function LogoPulse({ size = 32 }: { size?: number }) {
   return (
     <div
-      className="logo-pulse relative flex items-center justify-center rounded-lg bg-brand-grad text-white shadow-md shadow-red-900/30"
+      className="relative flex items-center justify-center rounded-lg bg-brand-grad text-white shadow-sm"
       style={{ width: size, height: size }}
       aria-hidden="true"
     >

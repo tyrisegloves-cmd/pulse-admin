@@ -37,8 +37,8 @@ export const MOCK_STATS: StatCardData[] = [
     change: "+24 this week",
     changeType: "positive",
     icon: Package,
-    iconColor: "text-blue-400",
-    iconBg: "bg-blue-950/50 border border-blue-800/30",
+    iconColor: "text-red-600 dark:text-red-400",
+    iconBg: "bg-red-50 dark:bg-red-950/40",
   },
   {
     label: "Total Customers",
@@ -46,8 +46,8 @@ export const MOCK_STATS: StatCardData[] = [
     change: "+89 this month",
     changeType: "positive",
     icon: Users,
-    iconColor: "text-green-400",
-    iconBg: "bg-green-950/50 border border-green-800/30",
+    iconColor: "text-blue-600 dark:text-blue-400",
+    iconBg: "bg-blue-50 dark:bg-blue-950/40",
   },
   {
     label: "Total Orders",
@@ -55,8 +55,8 @@ export const MOCK_STATS: StatCardData[] = [
     change: "+156 this week",
     changeType: "positive",
     icon: ClipboardList,
-    iconColor: "text-purple-400",
-    iconBg: "bg-purple-950/50 border border-purple-800/30",
+    iconColor: "text-violet-600 dark:text-violet-400",
+    iconBg: "bg-violet-50 dark:bg-violet-950/40",
   },
   {
     label: "Pending Prescriptions",
@@ -64,8 +64,8 @@ export const MOCK_STATS: StatCardData[] = [
     change: "12 urgent",
     changeType: "negative",
     icon: FileText,
-    iconColor: "text-amber-400",
-    iconBg: "bg-amber-950/50 border border-amber-800/30",
+    iconColor: "text-amber-600 dark:text-amber-400",
+    iconBg: "bg-amber-50 dark:bg-amber-950/40",
   },
   {
     label: "Revenue (This Month)",
@@ -73,8 +73,8 @@ export const MOCK_STATS: StatCardData[] = [
     change: "+18.2% vs last month",
     changeType: "positive",
     icon: DollarSign,
-    iconColor: "text-emerald-400",
-    iconBg: "bg-emerald-950/50 border border-emerald-800/30",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    iconBg: "bg-emerald-50 dark:bg-emerald-950/40",
   },
   {
     label: "Avg. Order Value",
@@ -82,8 +82,8 @@ export const MOCK_STATS: StatCardData[] = [
     change: "+3.4% vs last month",
     changeType: "positive",
     icon: TrendingUp,
-    iconColor: "text-cyan-400",
-    iconBg: "bg-cyan-950/50 border border-cyan-800/30",
+    iconColor: "text-cyan-600 dark:text-cyan-400",
+    iconBg: "bg-cyan-50 dark:bg-cyan-950/40",
   },
 ];
 
@@ -237,6 +237,7 @@ export const MOCK_QUICK_ACTIONS: QuickAction[] = [
     icon: Plus,
     href: "/medicines",
     color: "bg-red-600",
+    lightBg: "bg-red-50",
   },
   {
     label: "View Orders",
@@ -244,6 +245,7 @@ export const MOCK_QUICK_ACTIONS: QuickAction[] = [
     icon: ShoppingCart,
     href: "/orders",
     color: "bg-blue-600",
+    lightBg: "bg-blue-50",
   },
   {
     label: "Prescriptions",
@@ -251,20 +253,23 @@ export const MOCK_QUICK_ACTIONS: QuickAction[] = [
     icon: FileText,
     href: "/prescriptions",
     color: "bg-amber-600",
+    lightBg: "bg-amber-50",
   },
   {
     label: "Track Delivery",
     description: "In-transit orders",
     icon: Truck,
     href: "/orders",
-    color: "bg-green-600",
+    color: "bg-emerald-600",
+    lightBg: "bg-emerald-50",
   },
   {
     label: "View Reports",
     description: "Analytics overview",
     icon: BarChart3,
     href: "/reports",
-    color: "bg-purple-600",
+    color: "bg-violet-600",
+    lightBg: "bg-violet-50",
   },
   {
     label: "New Customer",
@@ -272,5 +277,6 @@ export const MOCK_QUICK_ACTIONS: QuickAction[] = [
     icon: UserPlus,
     href: "/customers",
     color: "bg-cyan-600",
+    lightBg: "bg-cyan-50",
   },
 ];

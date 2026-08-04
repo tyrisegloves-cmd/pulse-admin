@@ -50,7 +50,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background text-foreground bg-aurora">
+    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-background text-foreground">
       {/* ── Sidebar ── */}
       <div className="relative z-20">
         <Sidebar
@@ -79,7 +79,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <Breadcrumbs />
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground">
+                  <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground border-l-4 border-red-600 pl-3">
                     {pageTitle}
                   </h1>
                   <p className="text-sm text-muted-foreground mt-1">

@@ -21,25 +21,25 @@ export function QuickActionButton({ action, className }: QuickActionButtonProps)
     <Link
       href={action.href}
       className={cn(
-        "group card-grad-border flex flex-col items-center gap-3 p-4 rounded-xl border border-border bg-card",
-        "shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-card-hover)] hover:-translate-y-1",
-        "hover:border-primary/40 transition-all duration-300 text-center",
+        "group flex flex-col items-center gap-3 p-4 rounded-xl border border-gray-200 dark:border-border bg-white dark:bg-card",
+        "shadow-sm hover:shadow-md hover:-translate-y-0.5",
+        "hover:border-gray-300 dark:hover:border-primary/40 transition-all duration-300 text-center",
         className
       )}
     >
       <div
         className={cn(
           "w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110",
-          action.color
+          action.lightBg || action.color
         )}
       >
-        <Icon size={20} className="text-white" />
+        <Icon size={20} className="text-current" />
       </div>
       <div>
-        <p className="text-xs font-bold text-foreground leading-tight">
+        <p className="text-xs font-semibold text-gray-900 dark:text-foreground leading-tight">
           {action.label}
         </p>
-        <p className="text-[10px] text-muted-foreground mt-0.5 leading-tight">
+        <p className="text-[10px] text-gray-500 dark:text-muted-foreground mt-0.5 leading-tight">
           {action.description}
         </p>
       </div>

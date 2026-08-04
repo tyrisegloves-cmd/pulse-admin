@@ -76,23 +76,14 @@ export function Sidebar({
 
   const navContent = (
     <div className="flex flex-col h-full">
-      {/* Brand header */}
-      <div
-        className={cn(
-          "relative flex items-center border-b border-border p-4",
-          collapsed ? "justify-center" : "gap-3"
-        )}
-      >
-        {/* Crimson glow behind the brand mark */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full blur-3xl opacity-50"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(220,38,38,0.22) 0%, transparent 70%)",
-          }}
-        />
-        <div className="relative z-10 flex items-center gap-3">
+              {/* Brand header */}
+              <div
+                className={cn(
+                  "relative flex items-center border-b border-gray-200 dark:border-border p-4",
+                  collapsed ? "justify-center" : "gap-3"
+                )}
+              >
+                <div className="relative flex items-center gap-3">
         <LogoPulse size={collapsed ? 32 : 36} />
         <AnimatePresence>
           {!collapsed && (
@@ -132,25 +123,18 @@ export function Sidebar({
                 className={cn(
                   "relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 group",
                   active
-                    ? "bg-brand-grad text-white shadow-[var(--shadow-glow)]"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground hover:translate-x-0.5"
+                    ? "bg-red-600 dark:bg-red-600 text-white"
+                    : "text-gray-600 dark:text-muted-foreground hover:bg-gray-100 dark:hover:bg-accent hover:text-gray-900 dark:hover:text-accent-foreground"
                 )}
               >
-                {/* Active left accent bar */}
-                {active && (
-                  <span
-                    aria-hidden
-                    className="absolute -left-3 top-1/2 -translate-y-1/2 h-6 w-1 rounded-full bg-primary shadow-[0_0_12px_2px_rgba(220,38,38,0.6)]"
-                  />
-                )}
                 {Icon && (
-                  <Icon
+                    <Icon
                     size={18}
                     className={cn(
                       "flex-shrink-0 transition-colors",
                       active
                         ? "text-white"
-                        : "text-muted-foreground group-hover:text-accent-foreground"
+                        : "text-gray-500 dark:text-muted-foreground group-hover:text-gray-900 dark:group-hover:text-accent-foreground"
                     )}
                   />
                 )}
@@ -240,7 +224,7 @@ export function Sidebar({
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex flex-col border-r border-border transition-all duration-300 flex-shrink-0 glass",
+          "hidden lg:flex flex-col border-r border-gray-200 dark:border-border bg-white dark:bg-card transition-all duration-300 flex-shrink-0",
           collapsed ? "w-[72px]" : "w-64",
           className
         )}
@@ -282,7 +266,7 @@ export function Sidebar({
               animate={{ x: 0 }}
               exit={{ x: -280 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed left-0 top-0 bottom-0 w-64 glass border-r border-border z-50 lg:hidden"
+              className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-card border-r border-gray-200 dark:border-border z-50 lg:hidden"
             >
               {navContent}
             </motion.aside>
