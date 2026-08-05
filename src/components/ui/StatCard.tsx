@@ -76,6 +76,6 @@ export function StatCard({ data, className }: StatCardProps) {
           </span>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ShieldX, ArrowLeft, LogIn, ShieldCheck, Pill, BarChart3 } from "lucide-react";
@@ -26,27 +26,44 @@ const slideInRight = {
 
 /** Floating dots matching the login left panel */
 function FloatingGrid() {
+  // Compute randomised dot configs once via a lazy state initializer
+  // (runs only on first render, not during the render body) so values stay
+  // stable across re-renders — Math.random() must not run during render.
+  const [dots] = useState(() =>
+    Array.from({ length: 20 }).map(() => {
+      const size = Math.random() * 6 + 2;
+      return {
+        size,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        drift: Math.random() * -30 - 10,
+        duration: Math.random() * 4 + 3,
+        delay: Math.random() * 2,
+      };
+    })
+  );
+
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {Array.from({ length: 20 }).map((_, i) => (
+      {dots.map((d, i) => (
         <motion.div
           key={i}
           className="absolute rounded-full bg-white/10"
           style={{
-            width: Math.random() * 6 + 2,
-            height: Math.random() * 6 + 2,
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            width: d.size,
+            height: d.size,
+            left: `${d.left}%`,
+            top: `${d.top}%`,
           }}
           animate={{
-            y: [0, Math.random() * -30 - 10, 0],
+            y: [0, d.drift, 0],
             opacity: [0.3, 0.8, 0.3],
           }}
           transition={{
-            duration: Math.random() * 4 + 3,
+            duration: d.duration,
             repeat: Infinity,
             ease: "easeInOut" as const,
-            delay: Math.random() * 2,
+            delay: d.delay,
           }}
         />
       ))}

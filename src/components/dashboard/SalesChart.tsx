@@ -9,16 +9,22 @@ import {
   Tooltip,
   XAxis,
   YAxis,
-  type TooltipProps,
 } from "recharts";
 import { TrendingUp, TrendingDown } from "lucide-react";
 import { MOCK_SALES_DATA } from "@/lib/data/dashboard-mock";
+
+/** Local tooltip prop shape (kept version-independent of recharts internals). */
+interface ChartTooltipProps {
+  active?: boolean;
+  payload?: Array<{ dataKey?: string | number; value?: number | string }>;
+  label?: string | number;
+}
 
 /**
  * Custom tooltip for the sales analytics chart.
  * Styled as a clean white card that matches the dashboard theme.
  */
-function ChartTooltip({ active, payload, label }: TooltipProps<number, string>) {
+function ChartTooltip({ active, payload, label }: ChartTooltipProps) {
   if (!active || !payload || payload.length === 0) return null;
 
   const revenue = payload.find((p) => p.dataKey === "revenue")?.value as
