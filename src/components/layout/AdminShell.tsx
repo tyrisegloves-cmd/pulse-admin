@@ -23,7 +23,7 @@ import { ADMIN_NAV_ITEMS } from "@/types/navigation";
  * - Responsive grid layout
  */
 export function AdminShell({ children }: { children: React.ReactNode }) {
-  const { theme, toggleTheme, isReady } = useTheme();
+  const { theme, toggleTheme, isReady } = useTheme({ forceDark: true });
   const pathname = usePathname();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
