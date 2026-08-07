@@ -9,8 +9,16 @@
  * `supabase gen types typescript` and paste the result here.
  */
 
-/** Role stored on the profiles row. Must match the DB check constraint. */
-export type DbRole = "customer" | "pharmacist" | "admin" | "super_admin";
+/**
+ * Role stored on the profiles row. Must match the DB check constraint
+ * `profiles_role_check`.
+ *
+ * On the live database, the constraint currently only allows 'admin' and
+ * 'customer'. 'pharmacist' and 'super_admin' are kept in the type so the
+ * admin portal's role logic (which references them) stays forward-compatible
+ * if those values are added to the constraint later.
+ */
+export type DbRole = "customer" | "admin" | "super_admin" | "pharmacist";
 
 export interface Database {
   public: {
@@ -21,6 +29,7 @@ export interface Database {
           full_name: string | null;
           phone: string | null;
           avatar_url: string | null;
+          email: string | null;
           role: DbRole;
           created_at: string;
           updated_at: string;
@@ -30,6 +39,7 @@ export interface Database {
           full_name?: string | null;
           phone?: string | null;
           avatar_url?: string | null;
+          email?: string | null;
           role?: DbRole;
           created_at?: string;
           updated_at?: string;
@@ -39,6 +49,7 @@ export interface Database {
           full_name?: string | null;
           phone?: string | null;
           avatar_url?: string | null;
+          email?: string | null;
           role?: DbRole;
           created_at?: string;
           updated_at?: string;
