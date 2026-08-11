@@ -17,6 +17,7 @@ import type {
   StockStatus,
   StockMovement,
   StockMovementInsert,
+  ProductImage,
   MedicineSort,
   MedicineFilters,
   PaginationState,
@@ -364,4 +365,97 @@ export async function toggleMedicineFeatured(
   isFeatured: boolean
 ): Promise<Medicine> {
   return updateMedicine(id, { featured: isFeatured });
+}
+
+// ─── Product images (gallery) ─────────────────────────────────────────────────
+
+/**
+ * Fetch all gallery images for a product, ordered by upload time.
+ */
+export async function fetchProductImages(
+  productId: string
+): Promise<ProductImage[]> {
+  const { data, error } = await supabase
+    .from("product_images")
+    .select("*")
+    .eq("product_id", productId)
+    .order("created_at", { ascending: true });
+
+  if (error) throw new Error(error.message);
+  return (data ?? []) as ProductImage[];
+}
+
+/**
+ * Upload a file to the medicine-images bucket and record it in product_images.
+ * Returns the new row. If the DB insert fails, attempts to remove the uploaded
+ * file (best-effort).
+ */
+export async function addProductImage(
+  productId: string,
+  file: File
+): Promise<ProductImage> {
+  const ext = file.name.split(".").pop();
+  const path = `${productId}/gallery/${Date.now()}.${ext}`;
+
+  // 1. Upload to storage
+  const { error: uploadErr } = await supabase.storage
+    .from(MEDICINE_IMAGES_BUCKET)
+    .upload(path, file, {
+      cacheControl: "3600",
+      upsert: false,
+    });
+
+  if (uploadErr) throw new Error(uploadErr.message);
+
+  const {
+    data: { publicUrl },
+  } = supabase.storage.from(MEDICINE_IMAGES_BUCKET).getPublicUrl(path);
+
+  // 2. Insert row
+  const { data, error } = await supabase
+    .from("product_images")
+    .insert({ product_id: productId, url: publicUrl })
+    .select("*")
+    .single();
+
+  if (error) {
+    // Best-effort: clean up the orphaned storage object.
+    supabase.storage.from(MEDICINE_IMAGES_BUCKET).remove([path]);
+    throw new Error(error.message);
+  }
+
+  return data as ProductImage;
+}
+
+/**
+ * Delete a product image (DB row + storage object).
+ * Row is deleted first; storage cleanup is best-effort.
+ */
+export async function deleteProductImage(
+  image: ProductImage
+): Promise<void> {
+  // 1. Delete the DB row
+  const { error } = await supabase
+    .from("product_images")
+    .delete()
+    .eq("id", image.id);
+
+  if (error) throw new Error(error.message);
+
+  // 2. Best-effort storage cleanup (reuse path extraction from deleteMedicineImage)
+  try {
+    const bucketUrl = supabase.storage
+      .from(MEDICINE_IMAGES_BUCKET)
+      .getPublicUrl("")
+      .data.publicUrl.replace(/\/$/, "");
+
+    let path = image.url;
+    if (image.url.startsWith(bucketUrl)) {
+      path = image.url.replace(bucketUrl + "/", "");
+    }
+
+    await supabase.storage.from(MEDICINE_IMAGES_BUCKET).remove([path]);
+  } catch {
+    // Storage cleanup failure is non-blocking.
+  }
 }

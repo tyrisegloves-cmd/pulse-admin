@@ -30,10 +30,12 @@ import {
 } from "@/components/ui/shadcn/card";
 import { Separator } from "@/components/ui/shadcn/separator";
 import { ImageUploader } from "./ImageUploader";
+import { ImageGalleryUploader } from "../../_components/ImageGalleryUploader";
 import {
   createMedicine,
   updateMedicine,
   uploadMedicineImage,
+  addProductImage,
 } from "@/services/medicines-service";
 import { DOSAGE_FORMS } from "@/types/medicine";
 import type { MedicineInsert } from "@/types/medicine";
@@ -236,6 +238,7 @@ export function AddMedicineForm() {
   const [form, setForm] = useState<MedicineFormData>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [galleryFiles, setGalleryFiles] = useState<File[]>([]);
 
   // Submission state
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -325,7 +328,25 @@ export function AddMedicineForm() {
         }
       }
 
-      // 3. Redirect to medicines list
+      // 3. Upload gallery images if staged (graceful failure per file)
+      if (galleryFiles.length > 0) {
+        let galleryErrors = 0;
+        for (const file of galleryFiles) {
+          try {
+            await addProductImage(medicine.id, file);
+          } catch (gErr) {
+            console.error("Gallery image upload failed:", gErr);
+            galleryErrors++;
+          }
+        }
+        if (galleryErrors > 0 && !submitError) {
+          setSubmitError(
+            `${galleryErrors} gallery image(s) failed to upload. The product was created — you can add them from the edit page.`
+          );
+        }
+      }
+
+      // 4. Redirect to medicines list
       router.push("/medicines");
     } catch (err) {
       setSubmitError(
@@ -619,6 +640,15 @@ export function AddMedicineForm() {
             {imageFile.name} ({(imageFile.size / 1024).toFixed(0)} KB)
           </p>
         )}
+      </FormSection>
+
+      {/* ── Image Gallery ── */}
+      <FormSection
+        title="Image Gallery"
+        description="Additional product photos (uploaded after creation)."
+        defaultOpen
+      >
+        <ImageGalleryUploader onChange={setGalleryFiles} />
       </FormSection>
 
       {/* ── Flags ── */}

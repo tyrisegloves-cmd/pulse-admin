@@ -31,6 +31,7 @@ import { Separator } from "@/components/ui/shadcn/separator";
 // Reuses the Section 3 ImageUploader as-is (its `value` prop previews an
 // existing image URL). Section 3 is intentionally left unmodified.
 import { ImageUploader } from "../../new/_components/ImageUploader";
+import { ImageGalleryUploader } from "../../_components/ImageGalleryUploader";
 import {
   updateMedicine,
   uploadMedicineImage,
@@ -639,6 +640,15 @@ export function EditMedicineForm({
             {(selectedFile.size / 1024).toFixed(0)} KB)
           </p>
         )}
+      </FormSection>
+
+      {/* ── Image Gallery ── */}
+      <FormSection
+        title="Image Gallery"
+        description="Additional product photos. Changes save immediately."
+        defaultOpen
+      >
+        <ImageGalleryUploader productId={medicine.id} />
       </FormSection>
 
       {/* ── Visibility & Flags ── */}

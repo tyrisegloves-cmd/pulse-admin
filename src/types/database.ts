@@ -203,6 +203,35 @@ export interface Database {
           }
         ];
       };
+      product_images: {
+        Row: {
+          id: string;
+          product_id: string;
+          url: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          url: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          url?: string;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "product_images_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          }
+        ];
+      };
       orders: {
         Row: Record<string, never>;
         Insert: Record<string, never>;

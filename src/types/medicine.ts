@@ -91,5 +91,11 @@ export interface MedicineStats {
   categories: number;
 }
 
+/** A product image row from the gallery table. */
+export type ProductImage = Database["public"]["Tables"]["product_images"]["Row"];
+
+/** Values for inserting a new product image. */
+export type ProductImageInsert = Database["public"]["Tables"]["product_images"]["Insert"];
+
 /** View mode for the medicines grid. */
 export type ViewMode = "table" | "grid";

@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/shadcn/card";
+import { ImageGalleryUploader } from "../../_components/ImageGalleryUploader";
 import { cn } from "@/lib/utils/cn";
 import type { Medicine, StockStatus } from "@/types/medicine";
 
@@ -229,6 +230,16 @@ export function MedicineDetailView({
           />
         </div>
       </div>
+
+      {/* ── Image Gallery (read-only) ── */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-base">Image Gallery</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ImageGalleryUploader productId={medicine.id} readOnly />
+        </CardContent>
+      </Card>
 
       {/* ── Detail sections ── */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
