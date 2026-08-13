@@ -8,7 +8,7 @@ import React from "react";
  */
 export function Footer() {
   return (
-    <footer className="border-t border-border px-6 py-4 flex items-center justify-between text-[11px] text-muted-foreground">
+    <footer className="border-t border-border px-6 lg:px-8 py-4 flex items-center justify-between text-[11px] text-muted-foreground">
       <p>
         &copy; {new Date().getFullYear()}{" "}
         <span className="font-semibold text-foreground">Pulse Pharma</span>. All

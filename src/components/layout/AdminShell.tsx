@@ -18,12 +18,28 @@ import { ADMIN_NAV_ITEMS } from "@/types/navigation";
  * Features:
  * - Collapsible sidebar (desktop)
  * - Slide-in sidebar (mobile)
- * - Dark/light theme toggle
+ * - Dark theme (forced)
  * - Auto-generated page title from route
  * - Responsive grid layout
  */
+/**
+ * Routes that exist outside the sidebar nav (ADMIN_NAV_ITEMS) but still
+ * need an accurate page title/description in the shell header.
+ */
+const EXTRA_PAGE_META: Record<string, { title: string; description: string }> =
+  {
+    "/search": {
+      title: "Search",
+      description: "Search across medicines, orders, and customers",
+    },
+    "/notifications": {
+      title: "Notifications",
+      description: "Review recent alerts and activity",
+    },
+  };
+
 export function AdminShell({ children }: { children: React.ReactNode }) {
-  const { theme, toggleTheme, isReady } = useTheme({ forceDark: true });
+  const { isReady } = useTheme({ forceDark: true });
   const pathname = usePathname();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -34,11 +50,15 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     (item) => item.href === pathname || pathname.startsWith(item.href + "/")
   );
 
-  const pageTitle = currentNav?.label || "Dashboard";
+  // Fall back to extra metadata for routes not in the sidebar
+  const firstSegment = `/${pathname.split("/").filter(Boolean)[0] ?? ""}`;
+  const extraMeta = EXTRA_PAGE_META[firstSegment];
+
+  const pageTitle = currentNav?.label || extraMeta?.title || "Dashboard";
   const pageDescription =
     pathname === "/dashboard"
       ? "Overview of your pharmacy operations"
-      : `Manage your ${pageTitle.toLowerCase()}`;
+      : extraMeta?.description || `Manage your ${pageTitle.toLowerCase()}`;
 
   // Prevent flash of wrong theme
   if (!isReady) {
@@ -50,7 +70,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-background text-foreground">
+    <div className="flex h-screen overflow-hidden bg-background text-foreground">
       {/* ── Sidebar ── */}
       <div className="relative z-20">
         <Sidebar
@@ -67,8 +87,6 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Top navigation */}
         <TopNav
           onMobileMenuOpen={() => setMobileMenuOpen(true)}
-          theme={theme}
-          onToggleTheme={toggleTheme}
         />
 
         {/* Page content */}
@@ -79,7 +97,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               <Breadcrumbs />
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground border-l-4 border-red-600 pl-3">
+                  <h1 className="text-2xl lg:text-3xl font-extrabold tracking-tight text-foreground border-l-4 border-primary pl-3">
                     {pageTitle}
                   </h1>
                   <p className="text-sm text-muted-foreground mt-1">

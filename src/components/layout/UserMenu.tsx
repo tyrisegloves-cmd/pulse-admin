@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { LogOut, User as UserIcon, Settings, Shield } from "lucide-react";
+import { LogOut, User as UserIcon, Settings } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -28,6 +28,15 @@ export function UserMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  // Close on Escape
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("keydown", handleEsc);
+    return () => document.removeEventListener("keydown", handleEsc);
+  }, []);
+
   const handleSignOut = async () => {
     setIsOpen(false);
     await signOut();
@@ -44,6 +53,8 @@ export function UserMenu() {
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-accent transition-colors cursor-pointer"
         aria-label="Open user menu"
+        aria-haspopup="true"
+        aria-expanded={isOpen}
       >
         <div className="w-8 h-8 rounded-full bg-brand-grad flex items-center justify-center text-white text-xs font-bold shadow-sm">
           {initials}
@@ -92,14 +103,6 @@ export function UserMenu() {
               >
                 <Settings size={16} />
                 <span>Account Settings</span>
-              </Link>
-              <Link
-                href="/profile"
-                onClick={() => setIsOpen(false)}
-                className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors text-left"
-              >
-                <Shield size={16} />
-                <span>Security</span>
               </Link>
             </div>
 

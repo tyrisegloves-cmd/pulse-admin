@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Menu,
-  Sun,
-  Moon,
   Bell,
   Search,
   X,
@@ -18,8 +16,6 @@ import { UserMenu } from "./UserMenu";
 
 interface TopNavProps {
   onMobileMenuOpen: () => void;
-  theme: "light" | "dark";
-  onToggleTheme: () => void;
   className?: string;
 }
 
@@ -90,8 +86,6 @@ const NOTIFICATION_HREF: Record<Notification["type"], string> = {
  */
 export function TopNav({
   onMobileMenuOpen,
-  theme,
-  onToggleTheme,
   className,
 }: TopNavProps) {
   const router = useRouter();
@@ -115,10 +109,13 @@ export function TopNav({
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Close search on Escape
+  // Close search & notifications on Escape
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSearchOpen(false);
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setNotifOpen(false);
+      }
     };
     document.addEventListener("keydown", handleEsc);
     return () => document.removeEventListener("keydown", handleEsc);
@@ -138,7 +135,7 @@ export function TopNav({
   return (
     <header
       className={cn(
-        "sticky top-0 z-30 flex items-center justify-between h-16 px-4 lg:px-6 border-b border-gray-200 dark:border-border bg-white dark:bg-card",
+        "sticky top-0 z-30 flex items-center justify-between h-16 px-6 lg:px-8 border-b border-border bg-card",
         className
       )}
     >
@@ -183,24 +180,14 @@ export function TopNav({
 
       {/* ── Right section ── */}
       <div className="flex items-center gap-2">
-        {/* Theme toggle */}
-        <button
-          onClick={onToggleTheme}
-          className="p-2 rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
-          aria-label={
-            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-          }
-          title={theme === "dark" ? "Light mode" : "Dark mode"}
-        >
-          {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-
         {/* Notifications */}
         <div className="relative" ref={notifRef}>
           <button
             onClick={() => setNotifOpen(!notifOpen)}
             className="relative p-2 rounded-lg text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"
             aria-label="Notifications"
+            aria-haspopup="true"
+            aria-expanded={notifOpen}
           >
             <Bell size={18} />
             {unreadCount > 0 && (
@@ -217,7 +204,7 @@ export function TopNav({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: 8, scale: 0.96 }}
                 transition={{ duration: 0.15 }}
-                  className="absolute right-0 top-full mt-2 w-80 bg-white dark:bg-popover border border-gray-200 dark:border-border rounded-xl shadow-lg shadow-black/5 dark:shadow-black/20 overflow-hidden z-50"
+                  className="absolute right-0 top-full mt-2 w-80 bg-popover border border-border rounded-xl shadow-lg shadow-black/5 overflow-hidden z-50"
               >
                 <div className="flex items-center justify-between p-4 border-b border-border">
                   <div>

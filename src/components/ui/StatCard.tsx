@@ -24,7 +24,7 @@ export function StatCard({ data, className }: StatCardProps) {
       whileHover={{ y: -2 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       className={cn(
-        "bg-white dark:bg-slate-900 border border-gray-200 dark:border-slate-800 rounded-xl p-5 relative overflow-hidden",
+        "group bg-card border border-border rounded-xl p-5 relative overflow-hidden",
         "shadow-sm hover:shadow-md",
         "transition-shadow duration-300",
         className
@@ -34,7 +34,7 @@ export function StatCard({ data, className }: StatCardProps) {
       <div className="absolute inset-x-0 top-0 h-1 bg-brand-grad rounded-t-xl" />
 
       <div className="flex items-start justify-between mb-4">
-        <span className="text-[11px] font-medium text-gray-500 dark:text-muted-foreground uppercase tracking-wider leading-tight">
+        <span className="text-[11px] font-medium text-muted-foreground uppercase tracking-wider leading-tight">
           {data.label}
         </span>
         <div
@@ -48,7 +48,7 @@ export function StatCard({ data, className }: StatCardProps) {
       </div>
 
       {/* Value */}
-      <p className="text-2xl font-bold text-gray-900 dark:text-foreground tracking-tight">
+      <p className="text-2xl font-bold text-foreground tracking-tight">
         {data.value}
       </p>
 

@@ -120,8 +120,10 @@ export function Sidebar({
                 href={item.href}
                 onClick={onMobileClose}
                 title={collapsed ? item.label : undefined}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-200 group",
+                  "relative flex items-center gap-3 rounded-xl font-medium text-sm transition-all duration-200 group",
+                  collapsed ? "justify-center px-0 py-2.5" : "px-3 py-2.5",
                   active
                     ? "bg-red-600 text-white"
                     : "text-slate-400 hover:text-white hover:bg-slate-800"
@@ -234,11 +236,11 @@ export function Sidebar({
         {/* Collapse toggle — desktop only */}
         <button
           onClick={onToggle}
-          className="absolute top-1/2 -translate-y-1/2 -right-3 w-6 h-6 bg-slate-800 border border-slate-700 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition-colors z-10"
+          className="absolute top-1/2 -translate-y-1/2 -right-4 w-8 h-8 bg-slate-800 border border-slate-700 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-700 transition-colors z-10"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <ChevronLeft
-            size={12}
+            size={14}
             className={cn(
               "transition-transform duration-300",
               collapsed && "rotate-180"
@@ -249,28 +251,30 @@ export function Sidebar({
 
       {/* Mobile sidebar overlay */}
       <AnimatePresence>
+        {/* Backdrop */}
         {onMobileClose && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
-              onClick={onMobileClose}
-            />
+          <motion.div
+            key="mobile-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+            onClick={onMobileClose}
+          />
+        )}
 
-            {/* Drawer */}
-            <motion.aside
-              initial={{ x: -280 }}
-              animate={{ x: 0 }}
-              exit={{ x: -280 }}
-              transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="fixed left-0 top-0 bottom-0 w-64 bg-slate-900 border-r border-slate-800 z-50 lg:hidden"
-            >
-              {navContent}
-            </motion.aside>
-          </>
+        {/* Drawer */}
+        {onMobileClose && (
+          <motion.aside
+            key="mobile-drawer"
+            initial={{ x: "-100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "-100%" }}
+            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+            className="fixed left-0 top-0 bottom-0 w-64 bg-slate-900 border-r border-slate-800 z-50 lg:hidden"
+          >
+            {navContent}
+          </motion.aside>
         )}
       </AnimatePresence>
     </>

@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+/* ── Tailwind v4: class-based dark mode ── */
+@custom-variant dark (&:is(.dark *));
+
+/* ── Tailwind v4: map HSL CSS vars → design tokens ── */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
 /* ============================================================
    PULSE PHARMA ADMIN — Clean Red/White Professional Design
    Light-first with warm off-white backgrounds, red (#dc2626) accent.
@@ -91,42 +121,8 @@
    Custom application tokens
    ============================================================ */
 :root {
-  /* Brand gradient — used for accent elements only */
   --brand-grad: linear-gradient(135deg, #ef4444 0%, #dc2626 60%, #b91c1c 100%);
-
-  /* Layout surface colors */
-  --color-sidebar-bg: #ffffff;
-  --color-sidebar-hover: #f3f4f6;
-  --color-sidebar-active-bg: #dc2626;
-  --color-sidebar-active-text: #ffffff;
-  --color-topnav-bg: #ffffff;
-  --color-main-bg: #f9fafb;
-  --color-card-bg: #ffffff;
-  --color-card-border: rgba(0, 0, 0, 0.06);
-  --color-text-primary: #111827;
-  --color-text-secondary: #6b7280;
-  --color-text-muted: #9ca3af;
-
-  /* Clean elevation shadows — no red tint */
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
-}
-
-.dark {
-  --color-sidebar-bg: #111113;
-  --color-sidebar-hover: #1a1a1f;
-  --color-sidebar-active-bg: #dc2626;
-  --color-sidebar-active-text: #ffffff;
-  --color-topnav-bg: #111113;
-  --color-main-bg: #0d0d10;
-  --color-card-bg: #151518;
-  --color-card-border: rgba(255, 255, 255, 0.06);
-  --color-text-primary: #f4f4f5;
-  --color-text-secondary: #a1a1aa;
-  --color-text-muted: #71717a;
-
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.15);
-  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.3), 0 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-glow: 0 0 40px rgba(220, 38, 38, 0.15);
 }
 
 /* ---------- Utility classes ---------- */
@@ -134,15 +130,6 @@
 /* Brand gradient background helper — use sparingly for accent elements */
 .bg-brand-grad {
   background-image: var(--brand-grad);
-}
-
-/* Crimson gradient text — use sparingly */
-.text-grad-crimson {
-  background: var(--brand-grad);
-  -webkit-background-clip: text;
-          background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
 }
 
 /* ---------- Logo pulse (header mark) — subtle ---------- */
@@ -167,12 +154,12 @@
 }
 
 .shimmer {
-  background-color: var(--color-card-bg);
+  background-color: hsl(var(--card));
   background-image: linear-gradient(
     90deg,
-    var(--color-card-bg) 0px,
-    var(--color-card-border) 120px,
-    var(--color-card-bg) 240px
+    hsl(var(--card)) 0px,
+    hsl(var(--border)) 120px,
+    hsl(var(--card)) 240px
   );
   background-size: 480px 100%;
   background-repeat: no-repeat;

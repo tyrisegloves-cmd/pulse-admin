@@ -2,6 +2,7 @@ import React from "react";
 import type { LucideIcon } from "lucide-react";
 import { Construction, ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { cn } from "@/lib/utils/cn";
 
 interface PagePlaceholderProps {
@@ -35,10 +36,13 @@ export function PagePlaceholder({
   className,
 }: PagePlaceholderProps) {
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
       className={cn(
         "relative flex flex-col items-center justify-center min-h-[62vh] text-center px-6 py-16 rounded-xl",
-        "border border-gray-200 dark:border-border bg-white dark:bg-card overflow-hidden shadow-sm",
+        "border border-border bg-card overflow-hidden shadow-sm",
         className
       )}
     >
@@ -106,12 +110,12 @@ export function PagePlaceholder({
       {action && (
         <Link
           href={action.href}
-          className="relative z-10 mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all"
+          className="relative z-10 mt-8 inline-flex items-center gap-2 h-11 px-6 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-sm hover:shadow-md transition-all"
         >
           <span>{action.label}</span>
           <ArrowRight size={16} />
         </Link>
       )}
-    </div>
+    </motion.div>
   );
 }
