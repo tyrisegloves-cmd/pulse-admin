@@ -18,7 +18,7 @@ import { ADMIN_NAV_ITEMS } from "@/types/navigation";
  * Features:
  * - Collapsible sidebar (desktop)
  * - Slide-in sidebar (mobile)
- * - Dark theme (forced)
+ * - Dark/light theme toggle (persisted)
  * - Auto-generated page title from route
  * - Responsive grid layout
  */
@@ -39,7 +39,7 @@ const EXTRA_PAGE_META: Record<string, { title: string; description: string }> =
   };
 
 export function AdminShell({ children }: { children: React.ReactNode }) {
-  const { isReady } = useTheme({ forceDark: true });
+  const { theme, toggleTheme, isReady } = useTheme();
   const pathname = usePathname();
 
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -87,6 +87,8 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Top navigation */}
         <TopNav
           onMobileMenuOpen={() => setMobileMenuOpen(true)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {/* Page content */}

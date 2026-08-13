@@ -21,10 +21,10 @@ function applyTheme(t: Theme) {
 
 interface UseThemeOptions {
   /**
-   * When true, the hook locks the theme to "dark" permanently.
-   * The toggle and setTheme become no-ops — the sun/moon button in
-   * the TopNav still renders but clicking it has no visual effect.
-   * Used by the admin shell to force a white-on-dark UI.
+   * When true, the hook locks the theme to "dark" permanently and the
+   * toggle/setTheme become no-ops. Currently unused — the admin shell
+   * lets users switch between light and dark — but kept available for
+   * routes that must stay dark.
    */
   forceDark?: boolean;
 }
