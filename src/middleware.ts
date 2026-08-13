@@ -33,8 +33,8 @@ const PROTECTED_PREFIXES = [
   "/notifications",
 ];
 
-/** Auth-only routes (login, unauthorized). Logged-in admins skip these. */
-const AUTH_ROUTES = ["/login", "/unauthorized"];
+/** Auth-only routes (login, unauthorized, forgot-password). Logged-in admins skip these. */
+const AUTH_ROUTES = ["/login", "/unauthorized", "/forgot-password"];
 
 /** Routes that are always public regardless of session. */
 const PUBLIC_ROUTES = ["/"];

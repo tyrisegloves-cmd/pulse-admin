@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import {
@@ -16,72 +17,8 @@ import {
   Activity,
 } from "lucide-react";
 import { LogoPulse } from "@/components/LogoPulse";
+import { fadeUp, slideInRight, FloatingGrid } from "@/components/auth/FloatingGrid";
 import { useAuth } from "@/hooks/useAuth";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
-
-const slideInRight = {
-  hidden: { opacity: 0, x: 40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
-  },
-};
-
-/** Floating decorative dots on the left panel */
-function FloatingGrid() {
-  // Compute randomised dot configs once via a lazy state initializer
-  // (runs only on first render, not during the render body) so values stay
-  // stable across re-renders — Math.random() must not run during render.
-  const [dots] = useState(() =>
-    Array.from({ length: 20 }).map(() => {
-      const size = Math.random() * 6 + 2;
-      return {
-        size,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        drift: Math.random() * -30 - 10,
-        duration: Math.random() * 4 + 3,
-        delay: Math.random() * 2,
-      };
-    })
-  );
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {dots.map((d, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full bg-white/10"
-          style={{
-            width: d.size,
-            height: d.size,
-            left: `${d.left}%`,
-            top: `${d.top}%`,
-          }}
-          animate={{
-            y: [0, d.drift, 0],
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: d.duration,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-            delay: d.delay,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
 
 /**
  * Admin Login Page — Split-screen layout
@@ -380,32 +317,41 @@ export default function LoginPage() {
               </div>
             </div>
 
-            {/* Remember me */}
-            <label className="flex items-center gap-3 cursor-pointer select-none group">
-              <div className="relative">
-                <input
-                  type="checkbox"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                  className="peer sr-only"
-                />
-                <div className="h-4.5 w-4.5 rounded border border-input bg-background transition-colors peer-checked:bg-red-600 peer-checked:border-red-600 peer-focus-visible:ring-2 peer-focus-visible:ring-ring" />
-                <svg
-                  className="absolute left-[3px] top-[3px] w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <polyline points="2 6 5 9 10 3" />
-                </svg>
-              </div>
-              <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                Remember me
-              </span>
-            </label>
+            {/* Remember me + Forgot password */}
+            <div className="flex items-center justify-between gap-4">
+              <label className="flex items-center gap-3 cursor-pointer select-none group">
+                <div className="relative">
+                  <input
+                    type="checkbox"
+                    checked={rememberMe}
+                    onChange={(e) => setRememberMe(e.target.checked)}
+                    className="peer sr-only"
+                  />
+                  <div className="h-4.5 w-4.5 rounded border border-input bg-background transition-colors peer-checked:bg-red-600 peer-checked:border-red-600 peer-focus-visible:ring-2 peer-focus-visible:ring-ring" />
+                  <svg
+                    className="absolute left-[3px] top-[3px] w-3 h-3 text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <polyline points="2 6 5 9 10 3" />
+                  </svg>
+                </div>
+                <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                  Remember me
+                </span>
+              </label>
+
+              <Link
+                href="/forgot-password"
+                className="text-sm font-medium text-primary hover:underline underline-offset-4 transition-colors flex-shrink-0"
+              >
+                Forgot password?
+              </Link>
+            </div>
 
             {/* Submit button */}
             <button

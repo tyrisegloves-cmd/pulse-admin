@@ -1,75 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ShieldX, ArrowLeft, LogIn, ShieldCheck, Pill, BarChart3 } from "lucide-react";
 import { LogoPulse } from "@/components/LogoPulse";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5, ease: "easeOut" as const },
-  }),
-};
-
-const slideInRight = {
-  hidden: { opacity: 0, x: 40 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.6, ease: "easeOut" as const },
-  },
-};
-
-/** Floating dots matching the login left panel */
-function FloatingGrid() {
-  // Compute randomised dot configs once via a lazy state initializer
-  // (runs only on first render, not during the render body) so values stay
-  // stable across re-renders — Math.random() must not run during render.
-  const [dots] = useState(() =>
-    Array.from({ length: 20 }).map(() => {
-      const size = Math.random() * 6 + 2;
-      return {
-        size,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        drift: Math.random() * -30 - 10,
-        duration: Math.random() * 4 + 3,
-        delay: Math.random() * 2,
-      };
-    })
-  );
-
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {dots.map((d, i) => (
-        <motion.div
-          key={i}
-          className="absolute rounded-full bg-white/10"
-          style={{
-            width: d.size,
-            height: d.size,
-            left: `${d.left}%`,
-            top: `${d.top}%`,
-          }}
-          animate={{
-            y: [0, d.drift, 0],
-            opacity: [0.3, 0.8, 0.3],
-          }}
-          transition={{
-            duration: d.duration,
-            repeat: Infinity,
-            ease: "easeInOut" as const,
-            delay: d.delay,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
+import { fadeUp, slideInRight, FloatingGrid } from "@/components/auth/FloatingGrid";
 
 /**
  * Unauthorized Access Page — Split-screen layout
